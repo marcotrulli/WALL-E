@@ -240,3 +240,13 @@ comando `camera` con `nome` ("tutte" = tutte; senza nome = la prima, come prima)
 la percezione guarda anche le altre camere accese (`Percezione.scene_extra`, riassunto per l'LLM con "camera busto: ...") e i volti si cercano su ogni camera (tracce separate).
 Con una sola camera tutto e' identico a prima. Test: `bench/prova_camere.py` (anche programma principale del Pi in locale con camere finte).
 
+
+## Manutenzione del 20/11/2026: Windows + Linux, GitHub
+- **Percorsi portabili** (`common.py`): `cartella_dati()` (WALLE_DATI_BASE; `D:\WALL-E` se c'e', altrimenti `~/WALL-E-dati`), `accesso_pi()` / `PI_IP`
+  (`config/pi_accesso.json`, che NON va su GitHub, o WALLE_PI_IP / WALLE_PI_USER / WALLE_PI_PASS), `ON_PI` vero solo su un Raspberry (prima bastava "e' Linux":
+  su un PC Fedora il programma si credeva il Pi). Nessun `D:\WALL-E` o indirizzo fisso nel codice; `deploy_pi.py` non serve piu' al robot.
+- **Corretto `ws.py`**: sul Pi (Raspbian 13, time_t a 64 bit) il tempo massimo di invio non veniva mai applicato.
+- **Corretto `pi/bus.py`**: ogni ricevente ha la sua coda e il suo thread di scrittura; un processo bloccato non blocca piu' chi pubblica (STOP compreso).
+  Prova: `python bench/prova_bus.py` (col codice vecchio restava bloccata).
+- **Linux**: `avvia_*.sh` e `chiudi_vecchi.sh` fanno gli stessi passi dei `.bat`; `libera_mic.py`, `bionic_auto.py` (LM Studio `lms`) e la voce (`espeak-ng`) funzionano anche su Linux.
+- **Pacchetti**: `..\crea_pacchetti.py` prepara il repository e i due zip (Windows, Linux) in `D:\WALL-E\github`; `scarica_modelli.py` scarica i modelli su un PC nuovo.

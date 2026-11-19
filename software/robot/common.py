@@ -27,7 +27,7 @@ ON_PI = _su_raspberry()
 
 
 def cartella_dati(*parti):
-    """Dove vanno i dati pesanti (modelli, registro, memoria, rapporti, monitor). WALLE_DATI_BASE la sceglie; altrimenti D:\WALL-E su
+    """Dove vanno i dati pesanti (modelli, registro, memoria, rapporti, monitor). WALLE_DATI_BASE la sceglie; altrimenti D:/WALL-E su
     Windows se esiste (C: e' quasi pieno), se no ~/WALL-E-dati (Linux e altri PC). Non crea la cartella."""
     base = os.environ.get("WALLE_DATI_BASE")
     if not base:
