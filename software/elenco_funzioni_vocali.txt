@@ -1,0 +1,1472 @@
+ELENCO DELLE FUNZIONI VOCALI DI WALL-E
+======================================
+Generato automaticamente da pc/funzioni.py, pc/funzioni_extra.py e pc/funzioni_memoria.py (lo stesso elenco e' nella scheda 'Funzioni' dell'app).
+85 funzioni. Il robot le capisce a parole SENZA passare dall'IA; una frase che nessuna riconosce va all'IA (missioni, conversazione).
+I tempi sono stime (secondi dall'inizio): i cingoli sono comandati per tempi brevi (max 4 s a comando); STOP ferma anche le sequenze.
+
+=== MOVIMENTO (12) ===
+
+* curva_ampia   [priorita' 29]
+    Curva LARGA mentre avanza (non sul posto): i due cingoli avanti a velocita' diverse (50 e 20) per 3 s.
+    "fai una curva larga a destra"
+          0.0 s  cingolo sinistro +50 · cingolo destro +20 per 3.0 s  ->  curva verso destra (avanti)
+        (durata circa 3.0 s)
+    "curva dolce a sinistra"
+          0.0 s  cingolo sinistro +20 · cingolo destro +50 per 3.0 s  ->  curva verso sinistra (avanti)
+        (durata circa 3.0 s)
+    "svolta ampia a destra"
+          0.0 s  cingolo sinistro +50 · cingolo destro +20 per 3.0 s  ->  curva verso destra (avanti)
+        (durata circa 3.0 s)
+
+* curva_stretta   [priorita' 29]
+    Curva STRETTA mentre avanza: un cingolo quasi fermo (45 e 5) per 2 s.
+    "fai una curva stretta a destra"
+          0.0 s  cingolo sinistro +44 · cingolo destro +4 per 2.0 s  ->  curva verso destra (avanti)
+        (durata circa 2.0 s)
+    "svolta secca a sinistra"
+          0.0 s  cingolo sinistro +4 · cingolo destro +44 per 2.0 s  ->  curva verso sinistra (avanti)
+        (durata circa 2.0 s)
+    "curva chiusa a destra"
+          0.0 s  cingolo sinistro +44 · cingolo destro +4 per 2.0 s  ->  curva verso destra (avanti)
+        (durata circa 2.0 s)
+
+* gira_un_po   [priorita' 29]
+    Giro sul posto 'a occhio': POCO (un po', pochino, leggermente) = 20 gradi, TANTO (molto, parecchio) = 180 gradi.
+    "gira un po' a destra"
+          0.0 s  giro sul posto a destra di 20 gradi (velocita' 40)
+        (durata circa 0.6 s)
+    "girati un pochino a sinistra"
+          0.0 s  giro sul posto a sinistra di 20 gradi (velocita' 40)
+        (durata circa 0.6 s)
+    "ruota leggermente a destra"
+          0.0 s  giro sul posto a destra di 20 gradi (velocita' 40)
+        (durata circa 0.6 s)
+    "gira tanto a sinistra"
+          0.0 s  giro sul posto a sinistra di 180 gradi (velocita' 40)
+        (durata circa 5.0 s)
+    "voltati un po a destra"
+          0.0 s  giro sul posto a destra di 20 gradi (velocita' 40)
+        (durata circa 0.6 s)
+    "ruotati un pochino a sinistra"
+          0.0 s  giro sul posto a sinistra di 20 gradi (velocita' 40)
+        (durata circa 0.6 s)
+
+* trottola   [priorita' 29]
+    Giri veloci sul posto: 'trottola' = 2 giri completi (720 gradi) a velocita' 60; 'piroetta' = 1 giro (360) a 50.
+    "fai la trottola"
+          0.0 s  giro sul posto a destra di 720 gradi (velocita' 60)
+        (durata circa 13.3 s)
+    "fai una piroetta"
+          0.0 s  giro sul posto a destra di 360 gradi (velocita' 50)
+        (durata circa 8.0 s)
+    "fai la trottola a sinistra"
+          0.0 s  giro sul posto a sinistra di 720 gradi (velocita' 60)
+        (durata circa 13.3 s)
+
+* gira   [priorita' 30]
+    Curva sul posto: un cingolo avanti e l'altro indietro (a destra: sinistro avanti e destro indietro; a sinistra il contrario). Senza angolo: 90 gradi. 'mezzo giro' / 'dietrofront' = 180, 'quarto di giro' = 90, 'giro completo' = 360. Angolo approssimato.
+    "gira a destra"
+          0.0 s  giro sul posto a destra di 90 gradi (velocita' 40)
+        (durata circa 2.5 s)
+    "gira di 180 gradi a destra"
+          0.0 s  giro sul posto a destra di 180 gradi (velocita' 40)
+        (durata circa 5.0 s)
+    "girati a sinistra di 90 gradi"
+          0.0 s  giro sul posto a sinistra di 90 gradi (velocita' 40)
+        (durata circa 2.5 s)
+    "mezzo giro a destra"
+          0.0 s  giro sul posto a destra di 180 gradi (velocita' 40)
+        (durata circa 5.0 s)
+    "fai dietrofront"
+          0.0 s  giro sul posto a destra di 180 gradi (velocita' 40)
+        (durata circa 5.0 s)
+    "fai un giro su te stesso"
+          0.0 s  giro sul posto a destra di 360 gradi (velocita' 40)
+        (durata circa 10.0 s)
+
+* avanza_con_velocita   [priorita' 31]
+    Avanti per un tempo detto, ma LENTO (velocita' 20) o VELOCE (60): entrambi i cingoli alla stessa velocita'. Senza i secondi ('vai avanti piano') e' una missione e passa al regista.
+    "vai avanti piano per 3 secondi"
+          0.0 s  tutti e due i cingoli avanti a 20 per 3.0 s
+        (durata circa 3.0 s)
+    "avanza veloce per 2 secondi"
+          0.0 s  tutti e due i cingoli avanti a 60 per 2.0 s
+        (durata circa 2.0 s)
+    "corri per 3 secondi"
+          0.0 s  tutti e due i cingoli avanti a 60 per 3.0 s
+        (durata circa 3.0 s)
+    "cammina lentamente per 4 secondi"
+          0.0 s  tutti e due i cingoli avanti a 20 per 4.0 s
+        (durata circa 4.0 s)
+
+* indietreggia_con_velocita   [priorita' 31]
+    Indietro, lento (20) o veloce (60), 1,5 s o i secondi detti. Attenzione: la camera guarda avanti, dietro il robot non vede.
+    "indietreggia piano"
+          0.0 s  tutti e due i cingoli indietro a 20 per 1.5 s
+        (durata circa 1.5 s)
+    "vai indietro veloce per 2 secondi"
+          0.0 s  tutti e due i cingoli indietro a 60 per 2.0 s
+        (durata circa 2.0 s)
+    "arretra lentamente"
+          0.0 s  tutti e due i cingoli indietro a 20 per 1.5 s
+        (durata circa 1.5 s)
+
+* vai_di_lato   [priorita' 32]
+    'Vai a sinistra/destra': gira sul posto (90 gradi, o quelli detti) e poi avanza a velocita' costante e uguale sui due cingoli (1,5 s, o i secondi detti). Solo la frase NUDA: 'vai a destra del tavolo' ha una destinazione e va al cervello.
+    "vai a sinistra"
+          0.0 s  giro sul posto a sinistra di 90 gradi (velocita' 40)
+          3.2 s  tutti e due i cingoli avanti a 40 per 1.5 s
+        (durata circa 4.7 s)
+    "vai a destra"
+          0.0 s  giro sul posto a destra di 90 gradi (velocita' 40)
+          3.2 s  tutti e due i cingoli avanti a 40 per 1.5 s
+        (durata circa 4.7 s)
+    "vai a destra per 3 secondi"
+          0.0 s  giro sul posto a destra di 90 gradi (velocita' 40)
+          3.2 s  tutti e due i cingoli avanti a 40 per 3.0 s
+        (durata circa 6.2 s)
+    "spostati a sinistra"
+          0.0 s  giro sul posto a sinistra di 90 gradi (velocita' 40)
+          3.2 s  tutti e due i cingoli avanti a 40 per 1.5 s
+        (durata circa 4.7 s)
+    "vai verso sinistra di 45 gradi"
+          0.0 s  giro sul posto a sinistra di 45 gradi (velocita' 40)
+          1.9 s  tutti e due i cingoli avanti a 40 per 1.5 s
+        (durata circa 3.5 s)
+
+* passi_multipli   [priorita' 33]
+    N passi (2-8) uno dopo l'altro, ognuno 0,8 s alla velocita' base con una piccola pausa. Avanti, o indietro se lo dici.
+    "fai 3 passi avanti"
+          0.0 s  tutti e due i cingoli avanti a 40 per 0.8 s
+          1.1 s  tutti e due i cingoli avanti a 40 per 0.8 s
+          2.2 s  tutti e due i cingoli avanti a 40 per 0.8 s
+        (durata circa 3.0 s)
+    "fai 5 passi indietro"
+          0.0 s  tutti e due i cingoli indietro a 40 per 0.8 s
+          1.1 s  tutti e due i cingoli indietro a 40 per 0.8 s
+          2.2 s  tutti e due i cingoli indietro a 40 per 0.8 s
+          3.3 s  tutti e due i cingoli indietro a 40 per 0.8 s
+          4.4 s  tutti e due i cingoli indietro a 40 per 0.8 s
+        (durata circa 5.2 s)
+    "fammi 4 passi"
+          0.0 s  tutti e due i cingoli avanti a 40 per 0.8 s
+          1.1 s  tutti e due i cingoli avanti a 40 per 0.8 s
+          2.2 s  tutti e due i cingoli avanti a 40 per 0.8 s
+          3.3 s  tutti e due i cingoli avanti a 40 per 0.8 s
+        (durata circa 4.1 s)
+
+* passo_lungo   [priorita' 33]
+    Un passo grande: 2,5 s di cingoli alla velocita' base (avanti, o indietro se lo dici).
+    "fai un passo lungo avanti"
+          0.0 s  tutti e due i cingoli avanti a 40 per 2.5 s
+        (durata circa 2.5 s)
+    "fai un passo grande indietro"
+          0.0 s  tutti e due i cingoli indietro a 40 per 2.5 s
+        (durata circa 2.5 s)
+    "un passo gigante"
+          0.0 s  tutti e due i cingoli avanti a 40 per 2.5 s
+        (durata circa 2.5 s)
+
+* passo_piccolo   [priorita' 33]
+    Un passo minuscolo: 0,4 s di cingoli alla velocita' base.
+    "fai un passettino avanti"
+          0.0 s  tutti e due i cingoli avanti a 40 per 0.4 s
+        (durata circa 0.4 s)
+    "un mezzo passo indietro"
+          0.0 s  tutti e due i cingoli indietro a 40 per 0.4 s
+        (durata circa 0.4 s)
+    "fai un piccolo passo"
+          0.0 s  tutti e due i cingoli avanti a 40 per 0.4 s
+        (durata circa 0.4 s)
+
+* passi_e_tempo   [priorita' 35]
+    Avanti/indietro con i cingoli per un tempo BREVE (max 4 s). 'Vai avanti' da solo NON e' qui: e' una missione (continua finche' non dici stop). Qui: 'per N secondi', 'un passo', 'indietreggia'.
+    "vai avanti per 3 secondi"
+          0.0 s  tutti e due i cingoli avanti a 40 per 3.0 s
+        (durata circa 3.0 s)
+    "indietreggia"
+          0.0 s  tutti e due i cingoli indietro a 40 per 1.5 s
+        (durata circa 1.5 s)
+    "vai indietro per due secondi"
+          0.0 s  tutti e due i cingoli indietro a 40 per 2.0 s
+        (durata circa 2.0 s)
+    "fai un passo avanti"
+          0.0 s  tutti e due i cingoli avanti a 40 per 0.8 s
+        (durata circa 0.8 s)
+    "fai un passo indietro"
+          0.0 s  tutti e due i cingoli indietro a 40 per 0.8 s
+        (durata circa 0.8 s)
+
+=== PERCORSI E FIGURE (7) ===
+
+* cerchio   [priorita' 28]
+    Un cerchio avanzando: due curve da 4 s con i cingoli a 50 e 17 (la grandezza vera dipende dal robot, da misurare).
+    "fai un cerchio"
+          0.0 s  cingolo sinistro +50 · cingolo destro +18 per 4.0 s  ->  curva verso destra (avanti)
+          4.3 s  cingolo sinistro +50 · cingolo destro +18 per 4.0 s  ->  curva verso destra (avanti)
+        (durata circa 8.3 s)
+    "fai un giro tondo a sinistra"
+          0.0 s  cingolo sinistro +18 · cingolo destro +50 per 4.0 s  ->  curva verso sinistra (avanti)
+          4.3 s  cingolo sinistro +18 · cingolo destro +50 per 4.0 s  ->  curva verso sinistra (avanti)
+        (durata circa 8.3 s)
+    "percorri un cerchio a destra"
+          0.0 s  cingolo sinistro +50 · cingolo destro +18 per 4.0 s  ->  curva verso destra (avanti)
+          4.3 s  cingolo sinistro +50 · cingolo destro +18 per 4.0 s  ->  curva verso destra (avanti)
+        (durata circa 8.3 s)
+
+* avanti_e_indietro   [priorita' 33]
+    Avanti 0,8 s e indietro 0,8 s a velocita' 30, ripetuto 2 volte (o '3 volte', massimo 5).
+    "vai avanti e indietro"
+          0.0 s  tutti e due i cingoli avanti a 30 per 0.8 s
+          1.1 s  tutti e due i cingoli indietro a 30 per 0.8 s
+          2.2 s  tutti e due i cingoli avanti a 30 per 0.8 s
+          3.3 s  tutti e due i cingoli indietro a 30 per 0.8 s
+        (durata circa 4.1 s)
+    "fai avanti e indietro 3 volte"
+          0.0 s  tutti e due i cingoli avanti a 30 per 0.8 s
+          1.1 s  tutti e due i cingoli indietro a 30 per 0.8 s
+          2.2 s  tutti e due i cingoli avanti a 30 per 0.8 s
+          3.3 s  tutti e due i cingoli indietro a 30 per 0.8 s
+          4.4 s  tutti e due i cingoli avanti a 30 per 0.8 s
+          5.5 s  tutti e due i cingoli indietro a 30 per 0.8 s
+        (durata circa 6.3 s)
+    "avanti e indietro"
+          0.0 s  tutti e due i cingoli avanti a 30 per 0.8 s
+          1.1 s  tutti e due i cingoli indietro a 30 per 0.8 s
+          2.2 s  tutti e due i cingoli avanti a 30 per 0.8 s
+          3.3 s  tutti e due i cingoli indietro a 30 per 0.8 s
+        (durata circa 4.1 s)
+
+* zigzag   [priorita' 34]
+    Quattro curve alternate (destra, sinistra, destra, sinistra) di 1,2 s, i cingoli a 45 e 15: avanza serpeggiando.
+    "fai lo zigzag"
+          0.0 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+          1.4 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+          2.8 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+          4.2 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+        (durata circa 5.4 s)
+    "vai a zig zag"
+          0.0 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+          1.4 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+          2.8 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+          4.2 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+        (durata circa 5.4 s)
+    "fai uno slalom a sinistra"
+          0.0 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+          1.4 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+          2.8 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+          4.2 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+        (durata circa 5.4 s)
+    "serpeggia"
+          0.0 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+          1.4 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+          2.8 s  cingolo sinistro +44 · cingolo destro +15 per 1.2 s  ->  curva verso destra (avanti)
+          4.2 s  cingolo sinistro +15 · cingolo destro +44 per 1.2 s  ->  curva verso sinistra (avanti)
+        (durata circa 5.4 s)
+
+* dondola   [priorita' 34]
+    Dondola avanti e indietro: tre volte avanti 0,4 s e indietro 0,4 s a velocita' 30 (resta quasi nello stesso punto).
+    "dondola"
+          0.0 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          0.6 s  tutti e due i cingoli indietro a 30 per 0.4 s
+          1.2 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          1.8 s  tutti e due i cingoli indietro a 30 per 0.4 s
+          2.4 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          3.0 s  tutti e due i cingoli indietro a 30 per 0.4 s
+        (durata circa 3.4 s)
+    "ondeggia"
+          0.0 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          0.6 s  tutti e due i cingoli indietro a 30 per 0.4 s
+          1.2 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          1.8 s  tutti e due i cingoli indietro a 30 per 0.4 s
+          2.4 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          3.0 s  tutti e due i cingoli indietro a 30 per 0.4 s
+        (durata circa 3.4 s)
+    "fai il dondolo"
+          0.0 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          0.6 s  tutti e due i cingoli indietro a 30 per 0.4 s
+          1.2 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          1.8 s  tutti e due i cingoli indietro a 30 per 0.4 s
+          2.4 s  tutti e due i cingoli avanti a 30 per 0.4 s
+          3.0 s  tutti e due i cingoli indietro a 30 per 0.4 s
+        (durata circa 3.4 s)
+
+* trema   [priorita' 34]
+    Trema di paura: occhi spaventati e otto scatti rapidi (0,3 s) alternati a destra e a sinistra sul posto, poi occhi normali.
+    "trema"
+          0.0 s  occhi spaventati
+          0.2 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          0.6 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          1.0 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          1.4 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          1.8 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          2.2 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          2.6 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          3.0 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          3.4 s  occhi aperti
+        (durata circa 3.4 s)
+    "scuotiti"
+          0.0 s  occhi spaventati
+          0.2 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          0.6 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          1.0 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          1.4 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          1.8 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          2.2 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          2.6 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          3.0 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          3.4 s  occhi aperti
+        (durata circa 3.4 s)
+    "fai il brivido"
+          0.0 s  occhi spaventati
+          0.2 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          0.6 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          1.0 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          1.4 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          1.8 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          2.2 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          2.6 s  cingolo sinistro +55 · cingolo destro -55 per 0.3 s  ->  rotazione sul posto verso destra
+          3.0 s  cingolo sinistro -55 · cingolo destro +55 per 0.3 s  ->  rotazione sul posto verso sinistra
+          3.4 s  occhi aperti
+        (durata circa 3.4 s)
+
+* quadrato   [priorita' 36]
+    Un quadrato: 4 volte (avanti 1,5 s + giro sul posto di 90 gradi). Con 'per N secondi' cambia la lunghezza dei lati.
+    "fai un quadrato"
+          0.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          1.8 s  giro sul posto a destra di 90 gradi (velocita' 40)
+          5.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          6.8 s  giro sul posto a destra di 90 gradi (velocita' 40)
+         10.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+         11.8 s  giro sul posto a destra di 90 gradi (velocita' 40)
+         15.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+         16.8 s  giro sul posto a destra di 90 gradi (velocita' 40)
+        (durata circa 19.3 s)
+    "percorri un quadrato a sinistra"
+          0.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          1.8 s  giro sul posto a sinistra di 90 gradi (velocita' 40)
+          5.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          6.8 s  giro sul posto a sinistra di 90 gradi (velocita' 40)
+         10.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+         11.8 s  giro sul posto a sinistra di 90 gradi (velocita' 40)
+         15.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+         16.8 s  giro sul posto a sinistra di 90 gradi (velocita' 40)
+        (durata circa 19.3 s)
+    "fai un quadrato con lati di 2 secondi"
+          0.0 s  tutti e due i cingoli avanti a 40 per 2.0 s
+          2.3 s  giro sul posto a destra di 90 gradi (velocita' 40)
+          5.5 s  tutti e due i cingoli avanti a 40 per 2.0 s
+          7.8 s  giro sul posto a destra di 90 gradi (velocita' 40)
+         11.0 s  tutti e due i cingoli avanti a 40 per 2.0 s
+         13.3 s  giro sul posto a destra di 90 gradi (velocita' 40)
+         16.5 s  tutti e due i cingoli avanti a 40 per 2.0 s
+         18.8 s  giro sul posto a destra di 90 gradi (velocita' 40)
+        (durata circa 21.3 s)
+
+* triangolo   [priorita' 36]
+    Un triangolo: 3 volte (avanti 1,5 s + giro sul posto di 120 gradi).
+    "fai un triangolo"
+          0.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          1.8 s  giro sul posto a destra di 120 gradi (velocita' 40)
+          5.8 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          7.6 s  giro sul posto a destra di 120 gradi (velocita' 40)
+         11.7 s  tutti e due i cingoli avanti a 40 per 1.5 s
+         13.5 s  giro sul posto a destra di 120 gradi (velocita' 40)
+        (durata circa 16.8 s)
+    "percorri un triangolo a sinistra"
+          0.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          1.8 s  giro sul posto a sinistra di 120 gradi (velocita' 40)
+          5.8 s  tutti e due i cingoli avanti a 40 per 1.5 s
+          7.6 s  giro sul posto a sinistra di 120 gradi (velocita' 40)
+         11.7 s  tutti e due i cingoli avanti a 40 per 1.5 s
+         13.5 s  giro sul posto a sinistra di 120 gradi (velocita' 40)
+        (durata circa 16.8 s)
+
+=== CINGOLI PER NOME (1) ===
+
+* cingolo   [priorita' 10]
+    Un cingolo (o tutti e due) a velocita' costante per un tempo breve (default 1,5 s, max 4 s).
+    "muovi cingolo destro avanti a 30"
+          0.0 s  cingolo destro avanti a 30 per 1.5 s
+        (durata circa 1.5 s)
+    "cingolo sinistro indietro per due secondi"
+          0.0 s  cingolo sinistro indietro a 40 per 2.0 s
+        (durata circa 2.0 s)
+    "cingoli avanti"
+          0.0 s  tutti e due i cingoli avanti a 40 per 1.5 s
+        (durata circa 1.5 s)
+
+=== MOTORI PER NOME (1) ===
+
+* motore_per_nome   [priorita' 20]
+    Un motore indicato per nome/numero o per parte+giunto, con un valore assoluto o relativo ('di 10 gradi in piu').
+    "servo 2 a 45"
+          0.0 s  muove: servo_2 -> 45 in 0.6 s
+        (durata circa 0.6 s)
+    "smart servo tre a venti gradi"
+          0.0 s  muove: smart_servo_3 -> 20 in 0.6 s
+        (durata circa 0.6 s)
+    "braccio stepper destro a trenta"
+          0.0 s  muove: braccio_stepper_destro -> 30 in 0.8 s
+        (durata circa 0.8 s)
+    "servo_1 al massimo"
+          0.0 s  muove: servo_1 -> 180 in 0.6 s
+        (durata circa 0.6 s)
+    "motore 4 a riposo"
+          0.0 s  muove: smart_servo_4 -> 0 in 0.6 s
+        (durata circa 0.6 s)
+    "gomito destro a 40 gradi"
+          0.0 s  muove: smart_servo_5 -> 40 in 0.8 s
+        (durata circa 0.8 s)
+
+=== TESTA (A PAROLE) (1) ===
+
+* testa   [priorita' 70]
+    "muovi la testa"
+          0.0 s  gesto 'muovi_testa'
+        (durata circa 0.0 s)
+    "gira la testa a destra"
+          0.0 s  muove: smart_servo_1 -> -60 in 0.6 s
+        (durata circa 0.6 s)
+    "guarda a sinistra"
+          0.0 s  muove: smart_servo_1 -> 60 in 0.6 s
+        (durata circa 0.6 s)
+    "guarda su"
+          0.0 s  muove: smart_servo_2 -> 20, smart_servo_3 -> -25 in 0.6 s
+        (durata circa 0.6 s)
+    "guarda giu"
+          0.0 s  muove: smart_servo_2 -> -15, smart_servo_3 -> 30 in 0.6 s
+        (durata circa 0.6 s)
+    "inclina la testa a sinistra"
+          0.0 s  muove: smart_servo_3 -> -25 in 0.6 s
+        (durata circa 0.6 s)
+
+=== BRACCIA (A PAROLE) (1) ===
+
+* braccia   [priorita' 60]
+    "alza il braccio sinistro"
+          0.0 s  muove: smart_servo_6 -> 100, smart_servo_7 -> 10 in 0.8 s
+        (durata circa 0.8 s)
+    "abbassa il braccio destro"
+          0.0 s  muove: smart_servo_4 -> 0, smart_servo_5 -> 20 in 0.8 s
+        (durata circa 0.8 s)
+    "alza le braccia"
+          0.0 s  gesto 'alza_braccia'
+        (durata circa 0.0 s)
+    "piega il gomito destro"
+          0.0 s  muove: smart_servo_5 -> 90 in 0.8 s
+        (durata circa 0.8 s)
+    "apri la pinza sinistra"
+          0.0 s  muove: servo_6 -> 120 in 0.8 s
+        (durata circa 0.8 s)
+    "chiudi la pinza destra"
+          0.0 s  muove: servo_3 -> 20 in 0.8 s
+        (durata circa 0.8 s)
+
+=== GESTI E BRACCIA (14) ===
+
+* gesti_fissi   [priorita' 41]
+    "balla"
+          0.0 s  gesto 'balla'
+        (durata circa 0.0 s)
+    "abbracciami"
+          0.0 s  gesto 'abbraccio'
+        (durata circa 0.0 s)
+    "prendi l'oggetto"
+          0.0 s  gesto 'prendi_oggetto'
+        (durata circa 0.0 s)
+    "lascia l'oggetto"
+          0.0 s  gesto 'lascia_oggetto'
+        (durata circa 0.0 s)
+    "fai il saluto"
+          0.0 s  gesto 'saluto'
+        (durata circa 0.0 s)
+
+* vai_a_dormire   [priorita' 47]
+    Va a dormire: occhi assonnati, posizione di riposo, poi occhi chiusi (restano chiusi finche' non lo svegli).
+    "vai a dormire"
+          0.0 s  occhi assonnati
+          1.2 s  gesto 'riposo'
+          2.6 s  occhi chiusi
+        (durata circa 2.6 s)
+    "fai la nanna"
+          0.0 s  occhi assonnati
+          1.2 s  gesto 'riposo'
+          2.6 s  occhi chiusi
+        (durata circa 2.6 s)
+    "dormi"
+          0.0 s  occhi assonnati
+          1.2 s  gesto 'riposo'
+          2.6 s  occhi chiusi
+        (durata circa 2.6 s)
+    "fai un pisolino"
+          0.0 s  occhi assonnati
+          1.2 s  gesto 'riposo'
+          2.6 s  occhi chiusi
+        (durata circa 2.6 s)
+
+* svegliati   [priorita' 47]
+    Si sveglia: apre gli occhi, guarda avanti e fa la faccia curiosa con un verso curioso.
+    "svegliati"
+          0.0 s  occhi aperti
+          0.6 s  gesto 'guarda_avanti'
+          1.6 s  gesto 'curioso' + occhi curiosi + suono - (Curioso)
+        (durata circa 1.6 s)
+    "risvegliati"
+          0.0 s  occhi aperti
+          0.6 s  gesto 'guarda_avanti'
+          1.6 s  gesto 'curioso' + occhi curiosi + suono - (Curioso)
+        (durata circa 1.6 s)
+    "alzati"
+          0.0 s  occhi aperti
+          0.6 s  gesto 'guarda_avanti'
+          1.6 s  gesto 'curioso' + occhi curiosi + suono - (Curioso)
+        (durata circa 1.6 s)
+
+* saluta_entrambe   [priorita' 48]
+    Saluta con tutti e due i bracci, uno dopo l'altro (prima il destro, poi il sinistro).
+    "saluta con entrambe le braccia"
+          0.0 s  gesto 'saluto'
+          3.3 s  gesto 'saluta_sinistra'
+        (durata circa 3.3 s)
+    "saluta con tutte e due le mani"
+          0.0 s  gesto 'saluto'
+          3.3 s  gesto 'saluta_sinistra'
+        (durata circa 3.3 s)
+    "saluta con le due braccia"
+          0.0 s  gesto 'saluto'
+          3.3 s  gesto 'saluta_sinistra'
+        (durata circa 3.3 s)
+
+* inchinati   [priorita' 48]
+    Inchino: la testa si abbassa per 1,2 s e poi torna in riposo.
+    "inchinati"
+          0.0 s  gesto 'guarda_giu'
+          2.2 s  gesto 'riposo'
+        (durata circa 2.2 s)
+    "fai un inchino"
+          0.0 s  gesto 'guarda_giu'
+          2.2 s  gesto 'riposo'
+        (durata circa 2.2 s)
+    "fai la riverenza"
+          0.0 s  gesto 'guarda_giu'
+          2.2 s  gesto 'riposo'
+        (durata circa 2.2 s)
+
+* esulta   [priorita' 49]
+    Esulta: alza le braccia con occhi felici e un verso felice, poi torna a riposo dopo 2 s.
+    "esulta"
+          0.0 s  gesto 'alza_braccia' + occhi felici + suono - (Felice)
+          3.3 s  gesto 'riposo'
+        (durata circa 3.3 s)
+    "festeggia"
+          0.0 s  gesto 'alza_braccia' + occhi felici + suono - (Felice)
+          3.3 s  gesto 'riposo'
+        (durata circa 3.3 s)
+    "evviva"
+          0.0 s  gesto 'alza_braccia' + occhi felici + suono - (Felice)
+          3.3 s  gesto 'riposo'
+        (durata circa 3.3 s)
+    "urra"
+          0.0 s  gesto 'alza_braccia' + occhi felici + suono - (Felice)
+          3.3 s  gesto 'riposo'
+        (durata circa 3.3 s)
+
+* mani_in_alto   [priorita' 49]
+    'Mani in alto!': alza le braccia con occhi spaventati e un verso spaventato, poi torna a riposo dopo 2,5 s.
+    "mani in alto"
+          0.0 s  gesto 'alza_braccia' + occhi spaventati + suono - (Spaventato)
+          3.8 s  gesto 'riposo'
+        (durata circa 3.8 s)
+    "arrenditi"
+          0.0 s  gesto 'alza_braccia' + occhi spaventati + suono - (Spaventato)
+          3.8 s  gesto 'riposo'
+        (durata circa 3.8 s)
+    "alza le mani"
+          0.0 s  gesto 'alza_braccia' + occhi spaventati + suono - (Spaventato)
+          3.8 s  gesto 'riposo'
+        (durata circa 3.8 s)
+
+* dammi_il_cinque   [priorita' 49]
+    'Dammi il cinque': alza il braccio destro (gesto del saluto) con occhi felici.
+    "dammi il cinque"
+          0.0 s  gesto 'saluto' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+    "batti il cinque"
+          0.0 s  gesto 'saluto' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+    "high five"
+          0.0 s  gesto 'saluto' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+
+* stringi_la_mano   [priorita' 49]
+    Stretta di mano: stende il braccio destro, apre la pinza, aspetta 1,5 s, la chiude, aspetta 1 s e torna a riposo.
+    "stringimi la mano"
+          0.0 s  gesto 'stendi_braccio_destro'
+          1.3 s  gesto 'apri_pinza_destro'
+          3.7 s  gesto 'chiudi_pinza_destro'
+          5.6 s  gesto 'riposo'
+        (durata circa 5.6 s)
+    "dammi la mano"
+          0.0 s  gesto 'stendi_braccio_destro'
+          1.3 s  gesto 'apri_pinza_destro'
+          3.7 s  gesto 'chiudi_pinza_destro'
+          5.6 s  gesto 'riposo'
+        (durata circa 5.6 s)
+    "stretta di mano"
+          0.0 s  gesto 'stendi_braccio_destro'
+          1.3 s  gesto 'apri_pinza_destro'
+          3.7 s  gesto 'chiudi_pinza_destro'
+          5.6 s  gesto 'riposo'
+        (durata circa 5.6 s)
+
+* passa_oggetto   [priorita' 49]
+    Passa un oggetto: lo prende, stende il braccio destro, lo lascia e torna a riposo.
+    "passami l'oggetto"
+          0.0 s  gesto 'prendi_oggetto'
+          3.0 s  gesto 'stendi_braccio_destro'
+          4.3 s  gesto 'lascia_oggetto'
+          6.1 s  gesto 'riposo'
+        (durata circa 6.1 s)
+    "porgimi l'oggetto"
+          0.0 s  gesto 'prendi_oggetto'
+          3.0 s  gesto 'stendi_braccio_destro'
+          4.3 s  gesto 'lascia_oggetto'
+          6.1 s  gesto 'riposo'
+        (durata circa 6.1 s)
+    "dammi l'oggetto"
+          0.0 s  gesto 'prendi_oggetto'
+          3.0 s  gesto 'stendi_braccio_destro'
+          4.3 s  gesto 'lascia_oggetto'
+          6.1 s  gesto 'riposo'
+        (durata circa 6.1 s)
+
+* indica   [priorita' 49]
+    Indica un lato: stende il braccio da quel lato e guarda da quella parte per 2,5 s, poi torna a riposo.
+    "indica a destra"
+          0.0 s  gesto 'stendi_braccio_destro'
+          1.3 s  gesto 'guarda_destra'
+          4.8 s  gesto 'riposo'
+        (durata circa 4.8 s)
+    "indica a sinistra"
+          0.0 s  gesto 'stendi_braccio_sinistro'
+          1.3 s  gesto 'guarda_sinistra'
+          4.8 s  gesto 'riposo'
+        (durata circa 4.8 s)
+    "indicami la sinistra"
+          0.0 s  gesto 'stendi_braccio_sinistro'
+          1.3 s  gesto 'guarda_sinistra'
+          4.8 s  gesto 'riposo'
+        (durata circa 4.8 s)
+
+* ginnastica   [priorita' 50]
+    Ginnastica: alza e abbassa le braccia due volte, poi fa si' e no con la testa.
+    "fai un po' di ginnastica"
+          0.0 s  gesto 'alza_braccia'
+          1.3 s  gesto 'riposo'
+          2.7 s  gesto 'alza_braccia'
+          4.0 s  gesto 'riposo'
+          5.4 s  gesto 'annuisci'
+          7.0 s  gesto 'scuoti_testa'
+        (durata circa 7.0 s)
+    "fai stretching"
+          0.0 s  gesto 'alza_braccia'
+          1.3 s  gesto 'riposo'
+          2.7 s  gesto 'alza_braccia'
+          4.0 s  gesto 'riposo'
+          5.4 s  gesto 'annuisci'
+          7.0 s  gesto 'scuoti_testa'
+        (durata circa 7.0 s)
+    "fai il riscaldamento"
+          0.0 s  gesto 'alza_braccia'
+          1.3 s  gesto 'riposo'
+          2.7 s  gesto 'alza_braccia'
+          4.0 s  gesto 'riposo'
+          5.4 s  gesto 'annuisci'
+          7.0 s  gesto 'scuoti_testa'
+        (durata circa 7.0 s)
+
+* apri_chiudi_pinze   [priorita' 50]
+    Apre e chiude le due pinze insieme, due volte (1 s tra l'apertura e la chiusura).
+    "apri e chiudi le pinze"
+          0.0 s  gesto 'apri_pinza_destro'
+          0.9 s  gesto 'apri_pinza_sinistro'
+          2.8 s  gesto 'chiudi_pinza_destro'
+          3.7 s  gesto 'chiudi_pinza_sinistro'
+          5.6 s  gesto 'apri_pinza_destro'
+          6.5 s  gesto 'apri_pinza_sinistro'
+          8.4 s  gesto 'chiudi_pinza_destro'
+          9.3 s  gesto 'chiudi_pinza_sinistro'
+        (durata circa 11.2 s)
+    "fai il granchio"
+          0.0 s  gesto 'apri_pinza_destro'
+          0.9 s  gesto 'apri_pinza_sinistro'
+          2.8 s  gesto 'chiudi_pinza_destro'
+          3.7 s  gesto 'chiudi_pinza_sinistro'
+          5.6 s  gesto 'apri_pinza_destro'
+          6.5 s  gesto 'apri_pinza_sinistro'
+          8.4 s  gesto 'chiudi_pinza_destro'
+          9.3 s  gesto 'chiudi_pinza_sinistro'
+        (durata circa 11.2 s)
+    "batti le pinze"
+          0.0 s  gesto 'apri_pinza_destro'
+          0.9 s  gesto 'apri_pinza_sinistro'
+          2.8 s  gesto 'chiudi_pinza_destro'
+          3.7 s  gesto 'chiudi_pinza_sinistro'
+          5.6 s  gesto 'apri_pinza_destro'
+          6.5 s  gesto 'apri_pinza_sinistro'
+          8.4 s  gesto 'chiudi_pinza_destro'
+          9.3 s  gesto 'chiudi_pinza_sinistro'
+        (durata circa 11.2 s)
+
+* agita_braccia   [priorita' 50]
+    Agita le braccia: le alza e le abbassa due volte con occhi spaventati, poi occhi normali.
+    "agita le braccia"
+          0.0 s  occhi spaventati
+          0.0 s  gesto 'alza_braccia'
+          1.3 s  gesto 'riposo'
+          2.7 s  gesto 'alza_braccia'
+          4.0 s  gesto 'riposo'
+          5.4 s  occhi aperti
+        (durata circa 5.4 s)
+    "sventola le braccia"
+          0.0 s  occhi spaventati
+          0.0 s  gesto 'alza_braccia'
+          1.3 s  gesto 'riposo'
+          2.7 s  gesto 'alza_braccia'
+          4.0 s  gesto 'riposo'
+          5.4 s  occhi aperti
+        (durata circa 5.4 s)
+    "fai il matto"
+          0.0 s  occhi spaventati
+          0.0 s  gesto 'alza_braccia'
+          1.3 s  gesto 'riposo'
+          2.7 s  gesto 'alza_braccia'
+          4.0 s  gesto 'riposo'
+          5.4 s  occhi aperti
+        (durata circa 5.4 s)
+
+=== OCCHI E SGUARDO (9) ===
+
+* occhi_disegnati   [priorita' 37]
+    Usa un'espressione degli occhi che hai DISEGNATO nell'editor (scheda Occhi), dicendone il nome ("occhi da gatto", "fai l'espressione X") o una delle sue 'frasi a voce'. Solo se il nome o la frase c'e' per intero: niente indovinelli. Funziona se il robot l'ha ricevuta (Salva/Invia nell'editor).
+    "occhi da gatto"
+    "fai l'espressione occhi da gatto"
+    "metti gli occhi stellati"
+
+* occhi_per_nome   [priorita' 38]
+    Cambia l'espressione dei due occhi (display rotondi): felici, tristi, curiosi, sorpresi, spaventati, arrabbiati, innamorati, pensierosi, assonnati, aperti, chiusi; 'occhi a sinistra/destra' sposta le pupille. Non muove nient'altro.
+    "fai gli occhi tristi"
+          0.0 s  occhi tristi
+        (durata circa 0.0 s)
+    "chiudi gli occhi"
+          0.0 s  occhi chiusi
+        (durata circa 0.0 s)
+    "apri gli occhi"
+          0.0 s  occhi aperti
+        (durata circa 0.0 s)
+    "spalanca gli occhi"
+          0.0 s  occhi sorpresi
+        (durata circa 0.0 s)
+    "occhi innamorati"
+          0.0 s  occhi innamorati
+        (durata circa 0.0 s)
+    "occhi a sinistra"
+          0.0 s  occhi guarda_sinistra
+        (durata circa 0.0 s)
+
+* occhiolino   [priorita' 38]
+    Occhiolino: un occhio ammicca (il destro, o il sinistro se lo dici) per 1,2 s, poi tornano normali.
+    "fai l'occhiolino"
+          0.0 s  occhio sinistro aperti, destro ammicca
+          1.2 s  occhi aperti
+        (durata circa 1.2 s)
+    "ammicca"
+          0.0 s  occhio sinistro aperti, destro ammicca
+          1.2 s  occhi aperti
+        (durata circa 1.2 s)
+    "strizza l'occhio sinistro"
+          0.0 s  occhio sinistro ammicca, destro aperti
+          1.2 s  occhi aperti
+        (durata circa 1.2 s)
+
+* occhi_incrociati   [priorita' 38]
+    Faccia buffa: le pupille guardano verso il naso (occhi incrociati) per 2 s, poi tornano normali.
+    "fai gli occhi incrociati"
+          0.0 s  occhio sinistro guarda_destra, destro guarda_sinistra
+          2.0 s  occhi aperti
+        (durata circa 2.0 s)
+    "fai lo strabico"
+          0.0 s  occhio sinistro guarda_destra, destro guarda_sinistra
+          2.0 s  occhi aperti
+        (durata circa 2.0 s)
+    "occhi storti"
+          0.0 s  occhio sinistro guarda_destra, destro guarda_sinistra
+          2.0 s  occhi aperti
+        (durata circa 2.0 s)
+
+* sbatti_palpebre   [priorita' 38]
+    Sbatte le palpebre due volte: occhi chiusi e aperti, 0,3 s l'uno.
+    "sbatti le palpebre"
+          0.0 s  occhi chiusi
+          0.3 s  occhi aperti
+          0.6 s  occhi chiusi
+          0.9 s  occhi aperti
+        (durata circa 0.9 s)
+    "batti le ciglia"
+          0.0 s  occhi chiusi
+          0.3 s  occhi aperti
+          0.6 s  occhi chiusi
+          0.9 s  occhi aperti
+        (durata circa 0.9 s)
+    "sbatti gli occhi"
+          0.0 s  occhi chiusi
+          0.3 s  occhi aperti
+          0.6 s  occhi chiusi
+          0.9 s  occhi aperti
+        (durata circa 0.9 s)
+
+* guardati_intorno   [priorita' 46]
+    Si guarda intorno: occhi curiosi, testa a sinistra, a destra, poi dritta. Non muove i cingoli.
+    "guardati intorno"
+          0.0 s  occhi curiosi
+          0.0 s  gesto 'guarda_sinistra'
+          1.0 s  gesto 'guarda_destra'
+          2.0 s  gesto 'guarda_avanti'
+          3.0 s  occhi aperti
+        (durata circa 3.0 s)
+    "dai un'occhiata in giro"
+          0.0 s  occhi curiosi
+          0.0 s  gesto 'guarda_sinistra'
+          1.0 s  gesto 'guarda_destra'
+          2.0 s  gesto 'guarda_avanti'
+          3.0 s  occhi aperti
+        (durata circa 3.0 s)
+    "guarda in giro"
+          0.0 s  occhi curiosi
+          0.0 s  gesto 'guarda_sinistra'
+          1.0 s  gesto 'guarda_destra'
+          2.0 s  gesto 'guarda_avanti'
+          3.0 s  occhi aperti
+        (durata circa 3.0 s)
+
+* guarda_su_giu   [priorita' 46]
+    La testa guarda in alto, poi in basso, poi torna dritta.
+    "guarda su e giu"
+          0.0 s  gesto 'guarda_su'
+          1.0 s  gesto 'guarda_giu'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+    "guarda in alto e in basso"
+          0.0 s  gesto 'guarda_su'
+          1.0 s  gesto 'guarda_giu'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+    "guarda in alto e in basso con la testa"
+          0.0 s  gesto 'guarda_su'
+          1.0 s  gesto 'guarda_giu'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+
+* confuso   [priorita' 46]
+    Faccia da 'non ho capito': occhi pensierosi, la testa si inclina a sinistra e poi a destra, poi torna dritta.
+    "fai il confuso"
+          0.0 s  occhi pensierosi
+          0.0 s  gesto 'inclina_testa_sinistra'
+          1.0 s  gesto 'inclina_testa_destra'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+    "sembra perplesso"
+          0.0 s  occhi pensierosi
+          0.0 s  gesto 'inclina_testa_sinistra'
+          1.0 s  gesto 'inclina_testa_destra'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+    "mostrati dubbioso"
+          0.0 s  occhi pensierosi
+          0.0 s  gesto 'inclina_testa_sinistra'
+          1.0 s  gesto 'inclina_testa_destra'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+    "fai finta di essere confuso"
+          0.0 s  occhi pensierosi
+          0.0 s  gesto 'inclina_testa_sinistra'
+          1.0 s  gesto 'inclina_testa_destra'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+
+* sbircia   [priorita' 46]
+    Sbircia da un lato (1,5 s) e torna dritto; senza lato guarda prima a sinistra e poi a destra.
+    "sbircia a destra"
+          0.0 s  gesto 'guarda_destra'
+          2.5 s  gesto 'guarda_avanti'
+        (durata circa 2.5 s)
+    "sbircia a sinistra"
+          0.0 s  gesto 'guarda_sinistra'
+          2.5 s  gesto 'guarda_avanti'
+        (durata circa 2.5 s)
+    "sbircia"
+          0.0 s  gesto 'guarda_sinistra'
+          1.0 s  gesto 'guarda_destra'
+          2.0 s  gesto 'guarda_avanti'
+        (durata circa 2.0 s)
+
+=== ESPRESSIONI (1) ===
+
+* emozione   [priorita' 42]
+    Un'emozione ORDINATA ('sii felice'): gesto + occhi + verso. Le frasi emotive normali ('sei bravo') le capisce l'LLM.
+    "sii felice"
+          0.0 s  gesto 'felice' + suono - (Felice)
+        (durata circa 0.0 s)
+    "fai il triste"
+          0.0 s  gesto 'triste' + suono - (Triste)
+        (durata circa 0.0 s)
+    "mostrati spaventato"
+          0.0 s  gesto 'spaventato' + suono - (Spaventato)
+        (durata circa 0.0 s)
+    "fai finta di essere arrabbiato"
+          0.0 s  gesto 'arrabbiato' + suono - (Arrabbiato)
+        (durata circa 0.0 s)
+
+=== EMOZIONI E VERSI (9) ===
+
+* ridi   [priorita' 44]
+    Ride: gesto felice, occhi felici e un verso felice.
+    "ridi"
+          0.0 s  gesto 'felice' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+    "fai una risata"
+          0.0 s  gesto 'felice' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+    "sorridi"
+          0.0 s  gesto 'felice' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+    "sghignazza"
+          0.0 s  gesto 'felice' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+
+* piangi   [priorita' 44]
+    Piange: gesto triste, occhi tristi e un verso triste.
+    "piangi"
+          0.0 s  gesto 'triste' + occhi tristi + suono - (Triste)
+        (durata circa 0.0 s)
+    "fai finta di piangere"
+          0.0 s  gesto 'triste' + occhi tristi + suono - (Triste)
+        (durata circa 0.0 s)
+    "singhiozza"
+          0.0 s  gesto 'triste' + occhi tristi + suono - (Triste)
+        (durata circa 0.0 s)
+
+* sospira   [priorita' 44]
+    Sospira: occhi assonnati, un verso triste, poi occhi normali dopo 1,5 s.
+    "sospira"
+          0.0 s  occhi assonnati
+          0.0 s  suono - (Triste)
+          2.5 s  occhi aperti
+        (durata circa 2.5 s)
+    "fai un sospiro"
+          0.0 s  occhi assonnati
+          0.0 s  suono - (Triste)
+          2.5 s  occhi aperti
+        (durata circa 2.5 s)
+
+* ruggisci   [priorita' 44]
+    Fa il cattivo: gesto arrabbiato, occhi arrabbiati e un verso arrabbiato.
+    "ruggisci"
+          0.0 s  gesto 'arrabbiato' + occhi arrabbiati + suono - (Arrabbiato)
+        (durata circa 0.0 s)
+    "ringhia"
+          0.0 s  gesto 'arrabbiato' + occhi arrabbiati + suono - (Arrabbiato)
+        (durata circa 0.0 s)
+    "fai il cattivo"
+          0.0 s  gesto 'arrabbiato' + occhi arrabbiati + suono - (Arrabbiato)
+        (durata circa 0.0 s)
+
+* fai_il_dolce   [priorita' 44]
+    Fa il dolce: gesto da innamorato, occhi a cuore e un verso tenero.
+    "innamorati"
+          0.0 s  gesto 'innamorato' + occhi innamorati + suono - (Innamorato)
+        (durata circa 0.0 s)
+    "fai il dolce"
+          0.0 s  gesto 'innamorato' + occhi innamorati + suono - (Innamorato)
+        (durata circa 0.0 s)
+    "fai il tenero"
+          0.0 s  gesto 'innamorato' + occhi innamorati + suono - (Innamorato)
+        (durata circa 0.0 s)
+    "fai il carino"
+          0.0 s  gesto 'innamorato' + occhi innamorati + suono - (Innamorato)
+        (durata circa 0.0 s)
+
+* sbadiglia   [priorita' 44]
+    Sbadiglia: occhi assonnati per 2 s e poi di nuovo aperti.
+    "sbadiglia"
+          0.0 s  occhi assonnati
+          2.0 s  occhi aperti
+        (durata circa 2.0 s)
+    "fai uno sbadiglio"
+          0.0 s  occhi assonnati
+          2.0 s  occhi aperti
+        (durata circa 2.0 s)
+
+* stupisciti   [priorita' 44]
+    Si stupisce: occhi spalancati, gesto curioso e un verso di stupore (o curioso).
+    "stupisciti"
+          0.0 s  gesto 'curioso' + occhi sorpresi + suono - (Stupito)
+        (durata circa 0.0 s)
+    "sorprenditi"
+          0.0 s  gesto 'curioso' + occhi sorpresi + suono - (Stupito)
+        (durata circa 0.0 s)
+    "fai il sorpreso"
+          0.0 s  gesto 'curioso' + occhi sorpresi + suono - (Stupito)
+        (durata circa 0.0 s)
+    "fai una faccia stupita"
+          0.0 s  gesto 'curioso' + occhi sorpresi + suono - (Stupito)
+        (durata circa 0.0 s)
+
+* canta   [priorita' 45]
+    Canta (a modo suo): un verso allegro mentre muove la testa, con occhi felici.
+    "canta"
+          0.0 s  gesto 'muovi_testa' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+    "canticchia"
+          0.0 s  gesto 'muovi_testa' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+    "fischietta"
+          0.0 s  gesto 'muovi_testa' + occhi felici + suono - (Felice)
+        (durata circa 0.0 s)
+
+* vergognati   [priorita' 45]
+    Si vergogna: occhi tristi e testa bassa per 2 s, poi torna dritto.
+    "vergognati"
+          0.0 s  occhi tristi
+          0.0 s  gesto 'guarda_giu'
+          3.0 s  gesto 'guarda_avanti'
+          4.0 s  occhi aperti
+        (durata circa 4.0 s)
+    "fai il timido"
+          0.0 s  occhi tristi
+          0.0 s  gesto 'guarda_giu'
+          3.0 s  gesto 'guarda_avanti'
+          4.0 s  occhi aperti
+        (durata circa 4.0 s)
+    "fai l'imbarazzato"
+          0.0 s  occhi tristi
+          0.0 s  gesto 'guarda_giu'
+          3.0 s  gesto 'guarda_avanti'
+          4.0 s  occhi aperti
+        (durata circa 4.0 s)
+
+=== SUONI (1) ===
+
+* verso   [priorita' 43]
+    "fai un verso"
+          0.0 s  suono -
+        (durata circa 0.0 s)
+    "fai un suono triste"
+          0.0 s  suono - (Triste)
+        (durata circa 0.0 s)
+    "emetti un verso felice"
+          0.0 s  suono - (Felice)
+        (durata circa 0.0 s)
+    "fai un rumore"
+          0.0 s  suono -
+        (durata circa 0.0 s)
+
+=== POSIZIONI (1) ===
+
+* riposo   [priorita' 40]
+    "mettiti a riposo"
+          0.0 s  gesto 'riposo'
+        (durata circa 0.0 s)
+    "posizione di riposo"
+          0.0 s  gesto 'riposo'
+        (durata circa 0.0 s)
+    "rilassati"
+          0.0 s  gesto 'riposo'
+        (durata circa 0.0 s)
+    "torna a riposo"
+          0.0 s  gesto 'riposo'
+        (durata circa 0.0 s)
+
+=== ANIMAZIONI (CREATE NELL'APP) (1) ===
+
+* animazione_vocale   [priorita' 5]
+
+=== MEMORIA E PERSONE (13) ===
+
+* conferma_dimentica   [priorita' 26]
+    Conferma (a voce) il 'dimentica' chiesto da meno di 30 secondi. Senza una richiesta in attesa non fa niente.
+    "si dimentica"
+    "si, confermo"
+
+* presentazione   [priorita' 27]
+    Ti presenti: WALL-E ti ricorda col nome e, se ti sta guardando, col volto. Funziona solo con la formula esplicita ('mi chiamo ...').
+    "mi chiamo Marco"
+          0.0 s  scrive sul display: (simulazione) memoria: intro {'nome': 'Marco'}
+        (durata circa 0.0 s)
+    "chiamami Gigi"
+          0.0 s  scrive sul display: (simulazione) memoria: intro {'nome': 'Gigi'}
+        (durata circa 0.0 s)
+    "il mio nome e Giulia"
+          0.0 s  scrive sul display: (simulazione) memoria: intro {'nome': 'Giulia'}
+        (durata circa 0.0 s)
+    "mi chiamano Pippo"
+          0.0 s  scrive sul display: (simulazione) memoria: intro {'nome': 'Pippo'}
+        (durata circa 0.0 s)
+
+* ricordati_che   [priorita' 27]
+    Fa ricordare un fatto: lo salva per la persona che sta parlando (o come appunto generale se non sa chi sei) e lo ritrova poi nelle domande.
+    "ricordati che domani ho un esame"
+          0.0 s  scrive sul display: (simulazione) memoria: ricorda {'testo': 'domani ho un esame'}
+        (durata circa 0.0 s)
+    "ricorda che il mio cane si chiama Briciola"
+          0.0 s  scrive sul display: (simulazione) memoria: ricorda {'testo': 'il mio cane si chiama Briciola'}
+        (durata circa 0.0 s)
+    "tieni a mente che odio i ragni"
+          0.0 s  scrive sul display: (simulazione) memoria: ricorda {'testo': 'odio i ragni'}
+        (durata circa 0.0 s)
+    "non dimenticare che mi piace il caffe"
+          0.0 s  scrive sul display: (simulazione) memoria: ricorda {'testo': 'mi piace il caffe'}
+        (durata circa 0.0 s)
+
+* dimentica   [priorita' 27]
+    Dimentica una persona: nome, fatti e volto (gli episodi restano senza il suo nome). CHIEDE CONFERMA: poi hai 30 s per dire 'si'.
+    "dimentica tutto di me"
+          0.0 s  scrive sul display: (simulazione) memoria: dimentica {'chi': 'me'}
+        (durata circa 0.0 s)
+    "dimentica Marco"
+    "cancella tutto quello che sai di me"
+          0.0 s  scrive sul display: (simulazione) memoria: dimentica {'chi': 'me'}
+        (durata circa 0.0 s)
+    "dimentica tutto su Giulia"
+
+* chi_sono   [priorita' 28]
+    Dice chi pensa che tu sia (la persona che sta parlando, riconosciuta dal volto o presentata) e cosa sa di te.
+    "chi sono"
+          0.0 s  scrive sul display: (simulazione) memoria: chi_sono {}
+        (durata circa 0.0 s)
+    "chi sono io"
+          0.0 s  scrive sul display: (simulazione) memoria: chi_sono {}
+        (durata circa 0.0 s)
+    "come mi chiamo"
+          0.0 s  scrive sul display: (simulazione) memoria: chi_sono {}
+        (durata circa 0.0 s)
+    "ti ricordi di me"
+          0.0 s  scrive sul display: (simulazione) memoria: chi_sono {}
+        (durata circa 0.0 s)
+    "mi riconosci"
+          0.0 s  scrive sul display: (simulazione) memoria: chi_sono {}
+        (durata circa 0.0 s)
+
+* cosa_so_di   [priorita' 28]
+    Elenca i fatti che ricorda su di te ('di me') o su una persona che conosce ('di Marco').
+    "cosa sai di me"
+          0.0 s  scrive sul display: (simulazione) memoria: fatti_di {'chi': 'me'}
+        (durata circa 0.0 s)
+    "che cosa sai di Marco"
+          0.0 s  scrive sul display: (simulazione) memoria: fatti_di {'chi': 'marco'}
+        (durata circa 0.0 s)
+    "cosa ricordi di me"
+          0.0 s  scrive sul display: (simulazione) memoria: fatti_di {'chi': 'me'}
+        (durata circa 0.0 s)
+
+* chi_conosci   [priorita' 28]
+    Elenca le persone che conosce, con quante volte le ha viste e quando l'ultima volta.
+    "chi conosci"
+          0.0 s  scrive sul display: (simulazione) memoria: persone {}
+        (durata circa 0.0 s)
+    "quali persone conosci"
+          0.0 s  scrive sul display: (simulazione) memoria: persone {}
+        (durata circa 0.0 s)
+    "quante persone conosci"
+          0.0 s  scrive sul display: (simulazione) memoria: persone {}
+        (durata circa 0.0 s)
+    "elenca le persone"
+          0.0 s  scrive sul display: (simulazione) memoria: persone {}
+        (durata circa 0.0 s)
+
+* chi_hai_visto   [priorita' 28]
+    Le persone che ha visto oggi (o ieri, o 'ultimamente' = ultima settimana).
+    "chi hai visto oggi"
+          0.0 s  scrive sul display: (simulazione) memoria: visti {'quando': 'oggi'}
+        (durata circa 0.0 s)
+    "chi hai visto ieri"
+          0.0 s  scrive sul display: (simulazione) memoria: visti {'quando': 'ieri'}
+        (durata circa 0.0 s)
+    "chi e passato di qui"
+          0.0 s  scrive sul display: (simulazione) memoria: visti {'quando': 'oggi'}
+        (durata circa 0.0 s)
+    "chi hai visto"
+          0.0 s  scrive sul display: (simulazione) memoria: visti {'quando': 'oggi'}
+        (durata circa 0.0 s)
+
+* cosa_hai_fatto   [priorita' 28]
+    Racconta le ultime cose fatte (missioni, azioni, animazioni) in ordine di tempo, con come sono andate.
+    "cosa hai fatto oggi"
+          0.0 s  scrive sul display: (simulazione) memoria: fatto {'quando': 'oggi'}
+        (durata circa 0.0 s)
+    "che cosa hai fatto ieri"
+          0.0 s  scrive sul display: (simulazione) memoria: fatto {'quando': 'ieri'}
+        (durata circa 0.0 s)
+    "cosa hai fatto ultimamente"
+          0.0 s  scrive sul display: (simulazione) memoria: fatto {'quando': 'ultimamente'}
+        (durata circa 0.0 s)
+    "cosa hai combinato"
+          0.0 s  scrive sul display: (simulazione) memoria: fatto {'quando': 'ultimamente'}
+        (durata circa 0.0 s)
+
+* ultima_missione   [priorita' 28]
+    Racconta l'ultima missione: compito, passi nell'ordine in cui li ha fatti, durata ed esito.
+    "com'e' andata l'ultima missione"
+          0.0 s  scrive sul display: (simulazione) memoria: ultima {}
+        (durata circa 0.0 s)
+    "come e andato l'ultimo compito"
+          0.0 s  scrive sul display: (simulazione) memoria: ultima {}
+        (durata circa 0.0 s)
+    "com'e' andata l'ultima volta"
+          0.0 s  scrive sul display: (simulazione) memoria: ultima {}
+        (durata circa 0.0 s)
+
+* cosa_ricordi_di   [priorita' 29]
+    Cerca nella memoria un argomento ('la palla', 'la porta', 'il caffe') e mostra i ricordi piu' pertinenti.
+    "cosa ricordi della palla"
+          0.0 s  scrive sul display: (simulazione) memoria: cerca {'domanda': 'palla'}
+        (durata circa 0.0 s)
+    "che cosa ricordi della porta"
+          0.0 s  scrive sul display: (simulazione) memoria: cerca {'domanda': 'porta'}
+        (durata circa 0.0 s)
+    "cosa sai della missione fallita"
+          0.0 s  scrive sul display: (simulazione) memoria: cerca {'domanda': 'missione fallita'}
+        (durata circa 0.0 s)
+
+* quanti_ricordi   [priorita' 29]
+    Dice quante persone, fatti ed episodi ha in memoria.
+    "quanti ricordi hai"
+          0.0 s  scrive sul display: (simulazione) memoria: stato {}
+        (durata circa 0.0 s)
+    "com'e' la tua memoria"
+          0.0 s  scrive sul display: (simulazione) memoria: stato {}
+        (durata circa 0.0 s)
+    "quante cose ricordi"
+          0.0 s  scrive sul display: (simulazione) memoria: stato {}
+        (durata circa 0.0 s)
+
+* curiosita   [priorita' 29]
+    Spegne o riaccende la curiosita': le domande alle persone nuove ('come ti chiami?').
+    "smetti di fare domande alle persone nuove"
+          0.0 s  scrive sul display: (simulazione) memoria: curiosita {'attiva': False}
+        (durata circa 0.0 s)
+    "sii curioso con le persone nuove"
+          0.0 s  scrive sul display: (simulazione) memoria: curiosita {'attiva': True}
+        (durata circa 0.0 s)
+    "non essere curioso"
+          0.0 s  scrive sul display: (simulazione) memoria: curiosita {'attiva': False}
+        (durata circa 0.0 s)
+
+=== INFORMAZIONI SUL DISPLAY (10) ===
+
+* stato_motori   [priorita' 80]
+    "stato dei motori"
+          0.0 s  scrive sul display: stato: ?
+          0.0 s  scrive sul display: motori caldi: nessuno
+          0.0 s  scrive sul display: problemi: nessuno
+          0.0 s  scrive sul display: dispositivi: 
+        (durata circa 0.0 s)
+    "temperatura dei motori"
+          0.0 s  scrive sul display: stato: ?
+          0.0 s  scrive sul display: motori caldi: nessuno
+          0.0 s  scrive sul display: problemi: nessuno
+          0.0 s  scrive sul display: dispositivi: 
+        (durata circa 0.0 s)
+    "diagnostica"
+          0.0 s  scrive sul display: stato: ?
+          0.0 s  scrive sul display: motori caldi: nessuno
+          0.0 s  scrive sul display: problemi: nessuno
+          0.0 s  scrive sul display: dispositivi: 
+        (durata circa 0.0 s)
+    "controlla i motori"
+          0.0 s  scrive sul display: stato: ?
+          0.0 s  scrive sul display: motori caldi: nessuno
+          0.0 s  scrive sul display: problemi: nessuno
+          0.0 s  scrive sul display: dispositivi: 
+        (durata circa 0.0 s)
+
+* aiuto   [priorita' 81]
+    "cosa sai fare"
+          0.0 s  scrive sul display: Comandi: animazioni: (le frasi che scegli per ogni animazione, es. 'fai la ronda'); cingoli: muovi cingolo destro avanti a 30; motori: servo 2 a 45; controllo: velocita' bassa; memoria: si dimentica; percorsi: fai un cerchio; movimento: fai una curva larga a destra; sguardo: occhi da gatto; posizio
+          0.0 s  scrive sul display: Missioni: 'vai avanti', 'vai davanti alla porta', 'esplora', 'cerca la palla', 'seguimi'; stop: 'stop'/'basta'
+        (durata circa 0.0 s)
+    "quali comandi conosci"
+          0.0 s  scrive sul display: Comandi: animazioni: (le frasi che scegli per ogni animazione, es. 'fai la ronda'); cingoli: muovi cingolo destro avanti a 30; motori: servo 2 a 45; controllo: velocita' bassa; memoria: si dimentica; percorsi: fai un cerchio; movimento: fai una curva larga a destra; sguardo: occhi da gatto; posizio
+          0.0 s  scrive sul display: Missioni: 'vai avanti', 'vai davanti alla porta', 'esplora', 'cerca la palla', 'seguimi'; stop: 'stop'/'basta'
+        (durata circa 0.0 s)
+    "aiuto"
+          0.0 s  scrive sul display: Comandi: animazioni: (le frasi che scegli per ogni animazione, es. 'fai la ronda'); cingoli: muovi cingolo destro avanti a 30; motori: servo 2 a 45; controllo: velocita' bassa; memoria: si dimentica; percorsi: fai un cerchio; movimento: fai una curva larga a destra; sguardo: occhi da gatto; posizio
+          0.0 s  scrive sul display: Missioni: 'vai avanti', 'vai davanti alla porta', 'esplora', 'cerca la palla', 'seguimi'; stop: 'stop'/'basta'
+        (durata circa 0.0 s)
+    "elenca i comandi"
+          0.0 s  scrive sul display: Comandi: animazioni: (le frasi che scegli per ogni animazione, es. 'fai la ronda'); cingoli: muovi cingolo destro avanti a 30; motori: servo 2 a 45; controllo: velocita' bassa; memoria: si dimentica; percorsi: fai un cerchio; movimento: fai una curva larga a destra; sguardo: occhi da gatto; posizio
+          0.0 s  scrive sul display: Missioni: 'vai avanti', 'vai davanti alla porta', 'esplora', 'cerca la palla', 'seguimi'; stop: 'stop'/'basta'
+        (durata circa 0.0 s)
+
+* ora_e_data   [priorita' 82]
+    Scrive sul display l'ora e la data di oggi (dall'orologio del PC).
+    "che ore sono"
+          0.0 s  scrive sul display: sono le 23:00
+          0.0 s  scrive sul display: oggi e giovedi 19 novembre 2026
+        (durata circa 0.0 s)
+    "che giorno e oggi"
+          0.0 s  scrive sul display: sono le 23:00
+          0.0 s  scrive sul display: oggi e giovedi 19 novembre 2026
+        (durata circa 0.0 s)
+    "che data e"
+          0.0 s  scrive sul display: sono le 23:00
+          0.0 s  scrive sul display: oggi e giovedi 19 novembre 2026
+        (durata circa 0.0 s)
+    "quanti ne abbiamo"
+          0.0 s  scrive sul display: sono le 23:00
+          0.0 s  scrive sul display: oggi e giovedi 19 novembre 2026
+        (durata circa 0.0 s)
+
+* consumo   [priorita' 83]
+    Scrive sul display tensione, corrente e potenza del Raspberry (misurate con l'INA219 se c'e', altrimenti stimate).
+    "quanto consumi"
+          0.0 s  scrive sul display: consumo: non ho ancora una misura dal Raspberry
+        (durata circa 0.0 s)
+    "che tensione hai"
+          0.0 s  scrive sul display: consumo: non ho ancora una misura dal Raspberry
+        (durata circa 0.0 s)
+    "come va la batteria"
+          0.0 s  scrive sul display: consumo: non ho ancora una misura dal Raspberry
+        (durata circa 0.0 s)
+    "quanti watt usi"
+          0.0 s  scrive sul display: consumo: non ho ancora una misura dal Raspberry
+        (durata circa 0.0 s)
+
+* dispositivi   [priorita' 84]
+    Scrive sul display quali schede sono collegate al Raspberry (ESP32, scheda stampante) e se rispondono.
+    "che dispositivi sono collegati"
+          0.0 s  scrive sul display: dispositivi: non ho ancora informazioni dal Raspberry
+        (durata circa 0.0 s)
+    "cosa hai collegato"
+          0.0 s  scrive sul display: dispositivi: non ho ancora informazioni dal Raspberry
+        (durata circa 0.0 s)
+    "dimmi i dispositivi"
+          0.0 s  scrive sul display: dispositivi: non ho ancora informazioni dal Raspberry
+        (durata circa 0.0 s)
+
+* elenca_gesti   [priorita' 85]
+    Scrive sul display i nomi di tutti i gesti (comportamenti) che il robot conosce.
+    "che gesti sai fare"
+          0.0 s  scrive sul display: gesti (44): abbassa_braccio_destro, abbassa_braccio_sinistro, abbraccio, alza_braccia, alza_braccio_destro, alza_braccio_sinistro, annuisci, apri_pinza_destro, apri_pinza_sinistro, arrabbiato, avanza, balla, chiudi_pinza_destro
+          0.0 s  scrive sul display:    chiudi_pinza_sinistro, curioso, esplora, felice, gira_destra, gira_sinistra, guarda_avanti, guarda_destra, guarda_giu, guarda_sinistra, guarda_su, inclina_testa_destra, inclina_testa_sinistra, indietreggia, innamorato
+          0.0 s  scrive sul display:    lascia_oggetto, muovi_testa, pensieroso, piega_gomito_destro, piega_gomito_sinistro, prendi_oggetto, riposo, ruota_polso_destro, ruota_polso_sinistro, saluta_sinistra, saluto, scuoti_testa, spaventato, stendi_braccio_destro
+          0.0 s  scrive sul display:    stendi_braccio_sinistro, triste
+        (durata circa 0.0 s)
+    "elenca i gesti"
+          0.0 s  scrive sul display: gesti (44): abbassa_braccio_destro, abbassa_braccio_sinistro, abbraccio, alza_braccia, alza_braccio_destro, alza_braccio_sinistro, annuisci, apri_pinza_destro, apri_pinza_sinistro, arrabbiato, avanza, balla, chiudi_pinza_destro
+          0.0 s  scrive sul display:    chiudi_pinza_sinistro, curioso, esplora, felice, gira_destra, gira_sinistra, guarda_avanti, guarda_destra, guarda_giu, guarda_sinistra, guarda_su, inclina_testa_destra, inclina_testa_sinistra, indietreggia, innamorato
+          0.0 s  scrive sul display:    lascia_oggetto, muovi_testa, pensieroso, piega_gomito_destro, piega_gomito_sinistro, prendi_oggetto, riposo, ruota_polso_destro, ruota_polso_sinistro, saluta_sinistra, saluto, scuoti_testa, spaventato, stendi_braccio_destro
+          0.0 s  scrive sul display:    stendi_braccio_sinistro, triste
+        (durata circa 0.0 s)
+    "quali movimenti conosci"
+          0.0 s  scrive sul display: gesti (44): abbassa_braccio_destro, abbassa_braccio_sinistro, abbraccio, alza_braccia, alza_braccio_destro, alza_braccio_sinistro, annuisci, apri_pinza_destro, apri_pinza_sinistro, arrabbiato, avanza, balla, chiudi_pinza_destro
+          0.0 s  scrive sul display:    chiudi_pinza_sinistro, curioso, esplora, felice, gira_destra, gira_sinistra, guarda_avanti, guarda_destra, guarda_giu, guarda_sinistra, guarda_su, inclina_testa_destra, inclina_testa_sinistra, indietreggia, innamorato
+          0.0 s  scrive sul display:    lascia_oggetto, muovi_testa, pensieroso, piega_gomito_destro, piega_gomito_sinistro, prendi_oggetto, riposo, ruota_polso_destro, ruota_polso_sinistro, saluta_sinistra, saluto, scuoti_testa, spaventato, stendi_braccio_destro
+          0.0 s  scrive sul display:    stendi_braccio_sinistro, triste
+        (durata circa 0.0 s)
+
+* elenca_occhi   [priorita' 85]
+    Scrive sul display le espressioni degli occhi che il robot sa fare.
+    "che occhi sai fare"
+          0.0 s  scrive sul display: occhi (14): ammicca, aperti, arrabbiati, assonnati, chiusi, curiosi, felici, guarda_destra, guarda_sinistra, innamorati, pensierosi, sorpresi, spaventati, tristi
+        (durata circa 0.0 s)
+    "elenca le espressioni"
+          0.0 s  scrive sul display: occhi (14): ammicca, aperti, arrabbiati, assonnati, chiusi, curiosi, felici, guarda_destra, guarda_sinistra, innamorati, pensierosi, sorpresi, spaventati, tristi
+        (durata circa 0.0 s)
+    "quali espressioni hai"
+          0.0 s  scrive sul display: occhi (14): ammicca, aperti, arrabbiati, assonnati, chiusi, curiosi, felici, guarda_destra, guarda_sinistra, innamorati, pensierosi, sorpresi, spaventati, tristi
+        (durata circa 0.0 s)
+
+* elenca_suoni   [priorita' 85]
+    Scrive sul display le categorie di versi (emozioni) e quanti suoni ha per ognuna.
+    "che suoni hai"
+          0.0 s  scrive sul display: 8 suoni in 8 emozioni: Arrabbiato (1), Curioso (1), Felice (1), Innamorato (1), Pensieroso (1), Spaventato (1), Stupito (1), Triste (1)
+        (durata circa 0.0 s)
+    "quali versi sai fare"
+          0.0 s  scrive sul display: 8 suoni in 8 emozioni: Arrabbiato (1), Curioso (1), Felice (1), Innamorato (1), Pensieroso (1), Spaventato (1), Stupito (1), Triste (1)
+        (durata circa 0.0 s)
+    "quali emozioni hai"
+          0.0 s  scrive sul display: 8 suoni in 8 emozioni: Arrabbiato (1), Curioso (1), Felice (1), Innamorato (1), Pensieroso (1), Spaventato (1), Stupito (1), Triste (1)
+        (durata circa 0.0 s)
+
+* elenca_animazioni   [priorita' 85]
+    Scrive sul display le animazioni a fasi create nell'app (scheda Animazioni) con la frase per chiamarle.
+    "che animazioni hai"
+          0.0 s  scrive sul display: animazioni (5): saluto curioso: "saluto curioso", ronda: "fai la ronda", vai alla porta: "vai alla porta", raggiungi gambe persona: "vai verso le gambe di una persona", raggiungi bottiglia: "Vai verso la bottiglia."
+        (durata circa 0.0 s)
+    "elenca le animazioni"
+          0.0 s  scrive sul display: animazioni (5): saluto curioso: "saluto curioso", ronda: "fai la ronda", vai alla porta: "vai alla porta", raggiungi gambe persona: "vai verso le gambe di una persona", raggiungi bottiglia: "Vai verso la bottiglia."
+        (durata circa 0.0 s)
+    "quali animazioni conosci"
+          0.0 s  scrive sul display: animazioni (5): saluto curioso: "saluto curioso", ronda: "fai la ronda", vai alla porta: "vai alla porta", raggiungi gambe persona: "vai verso le gambe di una persona", raggiungi bottiglia: "Vai verso la bottiglia."
+        (durata circa 0.0 s)
+
+* elenca_motori   [priorita' 85]
+    Scrive sul display quanti motori ha il robot, divisi per parte del corpo.
+    "che motori hai"
+          0.0 s  scrive sul display: 17 motori: braccio_dx (6), braccio_sx (6), cingoli (2), collo (3)
+        (durata circa 0.0 s)
+    "quanti motori ci sono"
+          0.0 s  scrive sul display: 17 motori: braccio_dx (6), braccio_sx (6), cingoli (2), collo (3)
+        (durata circa 0.0 s)
+    "elenca i motori"
+          0.0 s  scrive sul display: 17 motori: braccio_dx (6), braccio_sx (6), cingoli (2), collo (3)
+        (durata circa 0.0 s)
+
+=== CONTROLLO (3) ===
+
+* regola_velocita   [priorita' 25]
+    Cambia la velocita' dei movimenti MANUALI (passi, curve, percorsi): bassa 25, normale 40, alta 55. Serve la parola 'velocita': 'vai piu' piano' da solo va al regista, perche' in missione la velocita' la decide il pilota.
+    "velocita' bassa"
+          0.0 s  scrive sul display: velocita' dei comandi manuali: 25
+        (durata circa 0.0 s)
+    "imposta la velocita' alta"
+          0.0 s  scrive sul display: velocita' dei comandi manuali: 55
+        (durata circa 0.0 s)
+    "velocita' normale"
+          0.0 s  scrive sul display: velocita' dei comandi manuali: 40
+        (durata circa 0.0 s)
+    "metti la velocita' lenta"
+          0.0 s  scrive sul display: velocita' dei comandi manuali: 25
+        (durata circa 0.0 s)
+
+* ripeti   [priorita' 26]
+    Ripete l'ULTIMA azione eseguita (anche un percorso), 1 volta o N volte (massimo 5). Se non ha fatto ancora niente lo dice.
+    "ripeti"
+          0.0 s  scrive sul display: non ho ancora fatto niente da ripetere
+        (durata circa 0.0 s)
+    "rifallo"
+          0.0 s  scrive sul display: non ho ancora fatto niente da ripetere
+        (durata circa 0.0 s)
+    "ripeti 3 volte"
+          0.0 s  scrive sul display: non ho ancora fatto niente da ripetere
+        (durata circa 0.0 s)
+    "di nuovo"
+          0.0 s  scrive sul display: non ho ancora fatto niente da ripetere
+        (durata circa 0.0 s)
+    "un'altra volta"
+          0.0 s  scrive sul display: non ho ancora fatto niente da ripetere
+        (durata circa 0.0 s)
+
+* contrario   [priorita' 26]
+    Fa il CONTRARIO dell'ultimo movimento ai cingoli: avanti<->indietro, destra<->sinistra; un percorso lo rifa' al rovescio. Dirlo due volte torna al movimento di prima. Non vale per gesti, occhi o suoni.
+    "fai il contrario"
+          0.0 s  scrive sul display: non c'e' un movimento ai cingoli da invertire
+        (durata circa 0.0 s)
+    "rifai al contrario"
+          0.0 s  scrive sul display: non c'e' un movimento ai cingoli da invertire
+        (durata circa 0.0 s)
+    "inverti il movimento"
+          0.0 s  scrive sul display: non c'e' un movimento ai cingoli da invertire
+        (durata circa 0.0 s)

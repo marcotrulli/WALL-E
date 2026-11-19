@@ -1,0 +1,710 @@
+==============================================================================
+  WALL-E - COMUNICAZIONI SOFTWARE
+  Protocolli, collegamenti e formato dei messaggi tra tutti i componenti
+  (decisioni al 16/11/2026 - documento scritto il 17/11/2026)
+==============================================================================
+
+Scopo di questo file: capire a fondo COME parlano tra loro i componenti di
+WALL-E, CHE COSA e' ciascun protocollo, CHE COSA trasmette e PERCHE' e' stato
+scelto cosi'. Non e' un manuale d'uso: e' la mappa delle comunicazioni.
+
+Idea di base dell'intero sistema:
+
+        IL PC PENSA,  IL RASPBERRY PI COORDINA,  L'ESP32 MUOVE.
+
+Indice
+  1. Mappa generale dei collegamenti
+  2. Regole comuni a tutti i messaggi di testo (formato riga, checksum, Q, ACK, HB)
+  3. PC <-> Raspberry Pi  (WebSocket + JSON, video, voce)
+  4. Raspberry Pi <-> ESP32  (UART, testo)
+  5. ESP32 <-> servo Feetech C018  (bus half-duplex, binario)
+  6. ESP32 <-> MG90S via PCA9685  (I2C / PWM)
+  7. Raspberry Pi <-> scheda stampante 3D  (USB, testo)
+  8. Comunicazione INTERNA al Raspberry Pi (programma principale e sottoprogrammi)
+  9. Audio: chi ha i file e chi manda l'ID
+ 10. Sicurezza: heartbeat, watchdog, stop, limiti
+ 11. Il giro completo di un comando (esempio motore 3 a 20 gradi)
+ 12. Glossario
+ 13. Cose ancora da decidere
+
+
+==============================================================================
+ 1. MAPPA GENERALE DEI COLLEGAMENTI
+==============================================================================
+
+                         +----------------------------+
+                         |            PC              |
+                         |  LLM, visione, database    |
+                         |  dei suoni (stato -> ID)   |
+                         +-------------+--------------+
+                                       |
+          Wi-Fi (rete locale, chiave condivisa)
+          Il Pi e' il SERVER (wall-e.local), il PC e' il CLIENT
+            Canale 1: WebSocket + JSON  (comandi, telemetria, eventi, hb)
+            Canale 2: video H.264       (Pi -> PC)
+            Canale 3: voce / microfono  (Pi -> PC, solo quando serve)
+                                       |
+                         +-------------+--------------+
+                         |     RASPBERRY PI 3A+       |
+                         |  Programma principale+GUI  |
+                         |  Sottoprogrammi:           |
+                         |   State manager, Intera,   |
+                         |   Loco, Rx, Debug          |
+                         +------+--------------+------+
+                                |              |
+                UART (testo,    |              |  USB (testo, seriale
+                1 riga/msg)     |              |  tramite FT232RQ)
+                                |              |
+                      +---------+------+   +---+----------------------+
+                      |     ESP32      |   |  SCHEDA STAMPANTE 3D     |
+                      | (muove i servo)|   |  (Geeetech GT2560,       |
+                      +----+------+----+   |   ATmega2560, firmware   |
+                           |      |         |   nuovo)                 |
+        bus half-duplex    |      |  I2C    +---+----------------+-----+
+        1 Mbps, binario    |      |             |                |
+                           |      |             |                |
+                  +--------+--+ +-+--------+  driver A4988    finecorsa /
+                  | 7 Feetech | | PCA9685  |  4 NEMA 17       termistori
+                  |   C018    | | 8 MG90S  |  (2 bracci,
+                  | (m_1..m_7)| | (servo_1..servo_8)| 2 cingoli)
+                  +-----------+ +----------+
+
+Riassunto dei collegamenti:
+
+  +------------------+-----------------+-------------------+-----------------+
+  | Collegamento     | Mezzo fisico    | Protocollo        | Formato         |
+  +------------------+-----------------+-------------------+-----------------+
+  | PC <-> Pi        | Wi-Fi (LAN)     | WebSocket         | JSON            |
+  | Pi -> PC video   | Wi-Fi (LAN)     | streaming H.264   | video compresso |
+  | Pi -> PC voce    | Wi-Fi (LAN)     | audio compresso   | audio           |
+  | Pi <-> ESP32     | UART            | testo a righe     | KEY:VAL*CS      |
+  | Pi <-> scheda    | USB (seriale)   | testo a righe     | KEY:VAL*CS      |
+  | ESP32 <-> C018   | bus half-duplex | protocollo Feetech| binario         |
+  |                  | 1 Mbps          |                   |                 |
+  | ESP32 <-> MG90S  | I2C + PCA9685   | registri PCA9685  | PWM (5 V)       |
+  | Scheda <-> NEMA  | STEP/DIR/EN     | segnali dei driver| impulsi         |
+  |                  | (A4988)         |                   |                 |
+  +------------------+-----------------+-------------------+-----------------+
+
+Principio di progetto: il livello piu' in alto parla in modo SEMPLICE e
+astratto, il livello piu' in basso fa i calcoli difficili.
+
+  PC     -> "alza il braccio destro, sembri curioso"   (alto livello)
+  Pi     -> numeri semplici: bersaglio e VEL in percentuale
+  ESP32  -> conversioni, velocita', rampe, sincronizzazione, protezioni
+  Servo  -> posizione in passi del motore
+
+Cosi' il Pi (poco potente, 3A+) resta leggero.
+
+
+==============================================================================
+ 2. REGOLE COMUNI AI MESSAGGI DI TESTO (Pi <-> ESP32 e Pi <-> scheda stampante)
+==============================================================================
+
+Lo stesso formato vale per l'ESP32 e per il nuovo firmware della scheda
+stampante. Cosi' il codice del Pi che lo parla e' uno solo.
+
+2.1  Una riga per messaggio
+     Ogni messaggio e' UNA riga di testo, terminata da a capo. Niente
+     messaggi su piu' righe.
+
+2.2  Struttura della riga
+     Coppie CHIAVE:VALORE separate da virgole, poi un asterisco e il checksum.
+
+         CMD:MOVE,Q:42,ID:m_3,POS:45,VEL:50*5A
+         \_____________________________/ \__/
+                    corpo               checksum
+
+2.3  Chiavi usate (come negli appunti)
+     ID      identificativo del motore (vedi sotto)
+     POS     posizione (gradi per i servo, millimetri per i bracci)
+     VEL     velocita' (attenzione: in COMANDO e' una percentuale 0-100 della
+             velocita' massima; in TELEMETRIA e' la velocita' misurata)
+     V       TENSIONE in volt (la velocita' si chiama VEL, non V!)
+     I       corrente in ampere
+     TEMP    temperatura in gradi Celsius
+     TORQUE  coppia stimata
+     STATUS  stato del servo o dell'asse (NON lo stato del robot)
+     Q       numero progressivo del comando
+     TIME    durata in millisecondi (comandi di gruppo)
+
+     I valori sono SENZA unita' (gradi, volt, ampere, gradi C): l'unita' e'
+     fissa e nota a entrambi.
+
+2.4  ID dei motori
+     m_1 ... m_7   servo Feetech C018 (collo, bracci)         [ESP32]
+     servo_1 ... servo_8   servo MG90S (occhi e bracci)               [ESP32]
+                   PROPOSTA (da confermare):
+                     servo_1, servo_2        flap degli occhi
+                     servo_3, servo_4, servo_5   braccio destro
+                     servo_6, servo_7, servo_8   braccio sinistro
+     braccio_stepper_sinistro, braccio_stepper_destro    bracci, asse avanti/indietro (NEMA 17)     [scheda]
+     cingolo_sinistro, cingolo_destro    cingoli sinistro e destro (NEMA 17)        [scheda]
+
+2.5  Checksum
+     Ogni riga finisce con '*' seguito dal checksum (due cifre esadecimali,
+     per esempio *5A), calcolato come SOMMA DEI CARATTERI della riga.
+     Il ricevente lo ricalcola: se NON torna, la riga viene SCARTATA
+     (non eseguita, non confermata).
+     NOTA: i checksum scritti negli esempi di questo file sono ILLUSTRATIVI.
+     Il calcolo esatto (quali caratteri entrano nella somma, riduzione a
+     un byte) va fissato una volta sola nel codice e usato identico su Pi,
+     ESP32 e scheda.
+
+2.6  Numero comando Q e conferme
+     Ogni comando del Pi ha un numero Q. La risposta lo ripete:
+
+         ACK:42                  comando 42 ricevuto e accettato
+         ERR:44,ID_SCONOSCIUTO   comando 44 rifiutato, con motivo
+
+     Cosi' il Pi sa a quale comando si riferisce ogni risposta, anche se
+     sono in volo piu' comandi.
+
+2.7  Eventi (EVT)
+     Messaggi spontanei, mandati SUBITO quando succede qualcosa:
+
+         EVT:TEMP_ALTA,ID:m_3,VAL:68         problema di temperatura
+         EVT:ARRIVATO,Q:42,ID:m_3            il movimento 42 e' finito
+         EVT:LIMITE,ID:m_3,RICH:95,APPL:90   valore tagliato al limite
+         EVT:FINITO,Q:72                     (scheda) la curva e' finita
+
+2.8  Heartbeat (HB)
+         HB:812
+     Battito periodico ("sono vivo"). Se il battito sparisce, chi aspetta
+     assume che l'altro sia bloccato o scollegato e passa in sicurezza
+     (vedi sezione 10).
+
+
+==============================================================================
+ 3. PC <-> RASPBERRY PI
+==============================================================================
+
+Il Pi fa da SERVER (raggiungibile come wall-e.local), un solo client alla
+volta (il PC). Rete solo locale, protetta da chiave condivisa.
+
+      PC (client)                                Pi (server)
+      +--------+   Canale 1: WebSocket + JSON    +--------+
+      |        | <=============================> |        |
+      |  LLM   |   comandi giu', dati/eventi su  |  Pi    |
+      |        | <------ Canale 2: video H.264 --|        |
+      |        | <------ Canale 3: voce ---------|        |
+      +--------+                                 +--------+
+
+3.1  CANALE 1 - WebSocket persistente con messaggi JSON piccoli
+
+     COS'E': una connessione che resta aperta tra PC e Pi, su cui i due
+     possono scambiarsi messaggi in qualsiasi momento, in entrambe le
+     direzioni, senza riaprire la connessione ogni volta. I messaggi sono
+     JSON (testo strutturato, facile da leggere per un LLM e per un umano
+     che fa debug).
+
+     BUSTA comune a tutti i messaggi:
+
+         v     versione del protocollo
+         t     tipo del messaggio: cmd | ack | tel | evt | hb
+         ts    timestamp
+         id    identificativo del messaggio (per abbinare ack e risposte)
+
+     TIPI:
+       cmd  PC -> Pi    comando di ALTO LIVELLO
+       ack  Pi -> PC    conferma / rifiuto di un comando
+       tel  Pi -> PC    telemetria: istantanee periodiche dello stato
+       evt  Pi -> PC    evento (problema, arrivo, limite tagliato...)
+       hb   entrambi    heartbeat (circa 1 secondo)
+
+     Origine dei dati nella telemetria, campo "src":
+       "m"  misurato  (per esempio i Feetech, che hanno encoder)
+       "e"  stimato   (per esempio MG90S, NEMA: posizione calcolata, non
+                       misurata)
+     Questo e' importante per l'LLM: sa quali numeri sono fiduciosi e quali
+     sono "credo di essere li'".
+
+     ESEMPIO - comando del PC (illustrativo):
+
+         {
+           "v": 1,
+           "t": "cmd",
+           "ts": 1763373000123,
+           "id": 1017,
+           "cmd": "muovi",
+           "parte": "braccio_dx",
+           "posa": "saluto",
+           "durata_ms": 800
+         }
+
+     ESEMPIO - risposta del Pi:
+
+         {"v":1,"t":"ack","ts":1763373000150,"id":1017,"ok":true}
+
+     ESEMPIO - telemetria (istantanea periodica, riassunto per il PC):
+
+         {
+           "v": 1,
+           "t": "tel",
+           "ts": 1763373000400,
+           "id": 2210,
+           "stato": "curioso",
+           "dati": {
+             "m_3": {"pos": 43, "temp": 40, "stato": "OK", "src": "m"},
+             "servo_2": {"pos": 30, "stato": "ARRIVATO",       "src": "e"},
+             "braccio_stepper_sinistro":{"pos": 40, "stato": "ARRIVATO",       "src": "e"}
+           }
+         }
+
+     ESEMPIO - evento di limite tagliato (cosi' l'LLM sa che ha chiesto
+     95 gradi e ne ha ottenuti 90):
+
+         {
+           "v": 1, "t": "evt", "ts": 1763373000800, "id": 2211,
+           "evt": "LIMITE", "id_motore": "m_3",
+           "richiesto": 95, "applicato": 90
+         }
+
+     (I nomi dei campi JSON qui sopra sono esempi per far capire la forma:
+     la lista definitiva dei comandi si fissa durante l'implementazione.)
+
+     REGOLE:
+       - Il PC manda SOLO comandi di alto livello. Il Pi li controlla
+         contro una LISTA FISSA di comandi ammessi: tutto il resto viene
+         rifiutato. Il PC non puo' mandare direttamente "m_3 a 200 gradi":
+         passa sempre da Pi (Loco) e dai limiti.
+       - Il Pi manda istantanee periodiche (proposta: 5 volte al secondo)
+         piu' gli eventi quando accadono.
+       - Cosa trasmettere dei C018 al PC e' ancora da decidere: per ora tutto
+         resta sull'ESP32 e al PC va un riassunto.
+
+3.2  CANALE 2 - VIDEO
+
+     COS'E': uno streaming del video della camera del Pi.
+     FORMATO: H.264, compresso dall'HARDWARE del Pi (non dalla CPU: il Pi
+     3A+ non ce la farebbe con OpenCV/NumPy).
+     DIREZIONE: Pi -> PC.
+     A COSA SERVE: l'LLM sul PC "vede" quello che vede WALL-E.
+
+3.3  CANALE 3 - VOCE
+
+     COS'E': l'audio del microfono mandato al PC.
+     QUANDO: solo quando serve (non in continuazione).
+     FORMATO: compresso.
+     DIREZIONE: Pi -> PC (riconoscimento / comprensione sul PC).
+
+     ATTENZIONE: lo STOP VOCALE NON passa dal PC. E' riconosciuto in locale
+     sul Pi con una parola chiave leggera, cosi' funziona anche senza Wi-Fi
+     e con ritardo minimo (vedi sezione 10).
+
+3.3b Wi-Fi caduto: modalita' offline
+     Senza Wi-Fi il Pi capisce un piccolo set di comandi vocali offline:
+     stop, vieni qui, seguimi, fermo, spegniti.
+
+3.4  HEARTBEAT PC <-> Pi
+     Circa 1 secondo. Se manca:
+       - il Pi FERMA i motori,
+       - resta in ascolto locale (voce, comandi offline),
+       - si riconnette da solo quando il PC torna.
+
+
+==============================================================================
+ 4. RASPBERRY PI <-> ESP32  (UART, testo)
+==============================================================================
+
+     Pi ----------- UART ----------- ESP32
+        formato testo a righe (sezione 2)
+
+CHI LO USA sul Pi: il sottoprogramma Loco (trasforma le intenzioni in
+comandi motore).
+
+4.1  Pi -> ESP32 : COMANDI
+
+     CMD:MOVE,Q:42,ID:m_3,POS:45,VEL:50*5A
+        Muove UN servo al bersaglio POS (gradi) con VEL in percentuale
+        (0-100) della velocita' massima di quel servo.
+
+     CMD:MOVE,Q:50,ID:servo_2,POS:30,VEL:80*3B
+        Come sopra ma per un MG90S.
+
+     CMD:MOVEG,Q:43,TIME:800,m_3:45,m_4:-10,servo_2:30*2F
+        Muove PIU' articolazioni insieme. Il Pi manda solo i bersagli e la
+        DURATA. L'ESP32 guarda dove si trova ogni servo e calcola le
+        velocita' perche' arrivino TUTTI nello stesso istante.
+
+     CMD:TORQUE,Q:44,ID:m_3,ON:0*1C
+        Attiva/disattiva la coppia (ON:1 / ON:0) di un servo.
+
+     CMD:LIMIT,Q:45,ID:m_3,MIN:-30,MAX:90,TEMP:65,I:1.8*6E
+        Imposta i limiti di un servo (minimo, massimo, soglia temperatura,
+        soglia corrente). Mandato dal Pi all'avvio.
+
+     CMD:STOP,Q:46*0A
+        Ferma tutto.
+
+     VEL e' una PERCENTUALE: 25 lento, 50 medio, 100 veloce. L'ESP32 la
+     converte nei valori veri (il C018 a 12 V arriva a circa 270 gradi/s a
+     vuoto), aggiunge le rampe e taglia i valori troppo alti.
+
+4.2  ESP32 -> Pi : TELEMETRIA FEETECH (circa 10 volte al secondo)
+
+         ID:m_3,POS:43,VEL:58,V:11.93,I:2.1,TEMP:40,TORQUE:10,STATUS:OK*7C
+
+       POS     posizione MISURATA (gradi)
+       VEL     velocita' misurata
+       V       tensione in volt
+       I       corrente in ampere
+       TEMP    temperatura in gradi C
+       TORQUE  coppia STIMATA = carico del servo in percentuale x 30 kg*cm
+               (stallo del C018)
+       STATUS  stato del SERVO: OK, TEMP_ALTA, SOVRACCARICO, ...
+               (lo stato del ROBOT - curioso, fermo, ascoltando... - viaggia
+               a parte e lo decide lo State manager del Pi)
+
+4.3  ESP32 -> Pi : STATO MG90S (solo quando lo stato cambia)
+
+         ID:servo_2,POS:30,STATUS:MOVIMENTO*..
+         ID:servo_2,POS:30,STATUS:ARRIVATO*..
+
+       - Gli MG90S NON hanno feedback: POS e' la posizione COMANDATA, non
+         misurata. Nessuna telemetria periodica.
+       - L'ESP32 interpola lui il movimento con piccoli passi (per esempio
+         uno ogni 20 ms), perche' gli MG90S non hanno un profilo di
+         velocita' interno come i Feetech.
+       - ARRIVATO scatta alla fine del tempo previsto piu' un margine di
+         assestamento (circa 150 ms).
+
+4.4  ESP32 -> Pi : RISPOSTE, EVENTI, HEARTBEAT
+
+         ACK:42
+         ERR:44,ID_SCONOSCIUTO
+         EVT:TEMP_ALTA,ID:m_3,VAL:68
+         EVT:ARRIVATO,Q:42,ID:m_3
+         HB:812
+
+4.5  Divisione dei compiti
+
+         Pi     decide COSA fare, manda numeri semplici
+         ESP32  sa DOVE sono i motori, fa conversioni, velocita', rampe,
+                sincronizzazione e protezioni
+
+4.6  Watchdog: se il Pi tace (niente comandi/HB per troppo tempo) l'ESP32
+     va in STOP da solo.
+
+
+==============================================================================
+ 5. ESP32 <-> SERVO FEETECH C018  (bus half-duplex, binario)
+==============================================================================
+
+     ESP32 ---[buffer 74LVC1G125/126]--- bus unico --- m_1 ... m_7
+
+COS'E': un bus seriale a UN SOLO FILO di dati (half-duplex): trasmette uno
+alla volta, o l'ESP32 o un servo. Velocita': 1 Mbps. Il protocollo e' quello
+BINARIO dei Feetech (pacchetti con indirizzo del servo, istruzione, dati,
+checksum), NON il formato testo del resto del sistema.
+
+DIREZIONE DEL BUS: il buffer 74LVC1G125/126 commuta tra "l'ESP32 parla" e
+"l'ESP32 ascolta".
+
+COSA SI SCRIVE:
+  - posizione bersaglio (in passi), velocita', accelerazione
+  - SCRITTURA SINCRONA: un unico pacchetto muove piu' servo insieme
+
+COSA SI LEGGE (lettura in blocco):
+  posizione, velocita', carico, tensione, temperatura, corrente e flag di
+  protezione.
+
+CONVERSIONE: es. 20 gradi = circa 227 passi dallo zero.
+
+CICLO: il secondo core dell'ESP32 si occupa SOLO del bus. Ciclo di lettura
+realistico a 50 Hz per 7 servo.
+
+PROTEZIONI sull'ESP32 (soglie da definire):
+  - servo che non risponde per 3 cicli di fila -> evento + coppia di quel
+    servo disattivata
+  - temperatura, corrente o carico oltre soglia -> servo fermato SUBITO
+
+NOTE ELETTRICHE:
+  - Tutti i Feetech sono STS3215-C018 (12 V, 30 kg*cm di stallo, 1/345).
+  - I C001 (7,4 V) NON vanno mai collegati alle uscite a 12 V.
+
+
+==============================================================================
+ 6. ESP32 <-> MG90S via PCA9685
+==============================================================================
+
+     ESP32 --- I2C ---> PCA9685 --- PWM (5 V) ---> servo_1 ... servo_8
+
+  - Il PCA9685 genera i segnali PWM per gli 8 MG90S; l'ESP32 gli parla in I2C.
+  - Nessun feedback di posizione dagli MG90S (sono servo hobby): per questo
+    il sistema parla di posizione COMANDATA e usa src "e" (stimato).
+  - Calibrazione degli estremi degli MG90S: da fare alla fine.
+
+
+==============================================================================
+ 7. RASPBERRY PI <-> SCHEDA STAMPANTE 3D  (USB, testo)
+==============================================================================
+
+     Pi --- USB (FT232RQ, seriale) --- Scheda (ATmega2560, firmware nuovo)
+                                          |
+                                   driver A4988 (STEP/DIR/EN)
+                                          |
+                        braccio_stepper_sinistro, braccio_stepper_destro (bracci)   cingolo_sinistro, cingolo_destro (cingoli)
+
+Stesse regole del formato comune (una riga, checksum, Q, ACK, heartbeat).
+La scheda e' candidata Geeetech GT2560 (da confermare). Il firmware e'
+NUOVO: conta i passi, applica rampe, calcola i tempi delle curve e accetta
+i comandi qui sotto.
+
+7.1  BRACCI (asse avanti/indietro, passo-passo)
+
+         CMD:MOVE,Q:60,ID:braccio_stepper_sinistro,POS:40,VEL:50*3A
+         CMD:HOME,Q:61,ID:braccio_stepper_sinistro*2B
+         ID:braccio_stepper_sinistro,POS:40,STATUS:MOVIMENTO
+         ID:braccio_stepper_sinistro,POS:40,STATUS:ARRIVATO
+
+     - POS in MILLIMETRI dallo zero del finecorsa. Corsa e limiti: alla fine.
+     - Come per gli MG90S, la posizione e' STIMATA dai passi contati, non
+       misurata.
+     - All'accensione ogni braccio va azzerato con HOME sul finecorsa.
+       Finche' non e' azzerato lo stato e' NON_AZZERATO e i movimenti
+       vengono RIFIUTATI.
+
+7.2  CINGOLI
+
+         CMD:RUN,Q:70,ID:cingolo_sinistro,DIR:AVANTI,VEL:50*4C
+         CMD:RUN,Q:71,ID:cingolo_destro,DIR:INDIETRO,VEL:50*4D
+         CMD:TURN,Q:72,DIR:DX,DEG:20,VEL:50*5E
+         ID:cingolo_sinistro,STATUS:AVANTI
+         ID:cingolo_sinistro,STATUS:FERMO
+         EVT:FINITO,Q:72
+
+     - DIR (AVANTI, INDIETRO) e' la direzione; VEL e' la percentuale della
+       velocita' massima.
+     - TURN e' la curva: "gira a destra di 20 gradi". Il Pi manda SOLO
+       direzione e angolo. La scheda calcola da sola per quanto tempo far
+       girare i due cingoli in senso opposto (es. cingolo_destro indietro e cingolo_sinistro
+       avanti per t secondi), dividendo l'angolo per la velocita' di
+       rotazione calibrata.
+     - I cingoli sono in anello aperto e scivolano: l'angolo e' APPROSSIMATO.
+       Il rapporto gradi/secondi si calibra sul robot vero. Un giroscopio
+       potrebbe correggere in futuro.
+
+7.3  SICUREZZA DELLA SCHEDA
+     - RUN vale solo per un tempo breve (es. 500 ms) e va RINNOVATO dal Pi.
+       Se il collegamento cade, i cingoli si fermano da soli.
+     - TURN si ferma da solo alla fine.
+     - CMD:STOP ferma TUTTO (passo-passo compresi) portando ALTO il pin EN
+       dei driver: toglie subito la corrente ai motori. La fermata normale,
+       invece, usa una rampa di decelerazione.
+
+7.4  DATI DEI NEMA
+     Solo STIMATI (bersaglio, passi contati, stato di abilitazione). Nessun
+     rilevamento di stallo (gli A4988 non danno diagnostica). Messaggi solo
+     quando lo stato cambia, niente telemetria periodica.
+
+
+==============================================================================
+ 8. COMUNICAZIONE INTERNA AL RASPBERRY PI
+==============================================================================
+
+    +------------------------------------------------------------+
+    |                 PROGRAMMA PRINCIPALE + GUI                 |
+    |  avvia e riavvia i sottoprogrammi; se uno si blocca,       |
+    |  i motori si fermano subito. (GUI in fase successiva)      |
+    +---+-------------+-----------+-----------+-----------+------+
+        |             |           |           |           |
+   +----+-----+  +----+----+  +---+----+  +---+---+  +----+----+
+   |  STATE   |  |  INTERA |  |  LOCO  |  |  RX   |  |  DEBUG  |
+   | MANAGER  |  | occhi,  |  | inten- |  | video,|  |         |
+   | (stato   |  | display,|  | zioni  |  | mic,  |  |         |
+   |  robot)  |  | audio   |  | -> mot.|  | tele- |  |         |
+   +----------+  +---------+  | anima- |  | metria|  +---------+
+                              | zioni  |  | SFS,  |
+                              | a key- |  | stop  |
+                              | frame  |  | vocale|
+                              +---+----+  +-------+
+                                  |
+                       UART (ESP32) + USB (scheda stampante)
+
+  - I sottoprogrammi sono PROCESSI SEPARATI, tutti allo STESSO LIVELLO
+    (nessuno comanda gli altri; li gestisce il programma principale).
+  - Il meccanismo preciso con cui i processi si scambiano messaggi tra
+    loro (pipe, socket locali, code...) NON e' ancora fissato nei documenti:
+    e' da decidere in implementazione, tenendo l'uso della RAM minimo.
+  - Loco e' l'UNICO che parla con ESP32 e scheda stampante.
+  - Rx e' quello che porta in giro video, microfono, telemetria, il
+    fallback SFS, lo stop vocale e i comandi offline.
+  - Intera gestisce occhi, display e audio.
+  - Linguaggio: si parte da Python senza librerie pesanti (niente
+    OpenCV/NumPy sul Pi), si misura la RAM di ogni processo e si riscrive
+    in un linguaggio compilato (Go) solo cio' che pesa o deve restare
+    sempre acceso.
+
+
+==============================================================================
+ 9. AUDIO: CHI HA I FILE E CHI MANDA L'ID
+==============================================================================
+
+  - I file mp3 stanno SUL PI.
+  - Il PC manda SOLO L'ID del suono (non l'audio), cosi' il traffico e'
+    minimo.
+  - Il database dei suoni sul PC associa ogni stato del robot a un ID mp3.
+  - All'AVVIO il Pi comunica al PC quali ID possiede.
+
+      PC                                   Pi
+       |  <------ "ho gli ID: 1,2,3..." ----|   (all'avvio)
+       |                                    |
+       |  --- cmd: suona ID 7 ------------> |   (durante l'uso)
+       |                                    |--> riproduce mp3 locale
+
+  - Da decidere: come copiare i nuovi mp3 sul Pi (automatico o a mano).
+
+
+==============================================================================
+ 10. SICUREZZA: HEARTBEAT, WATCHDOG, STOP, LIMITI
+==============================================================================
+
+10.1  Catena dei "se tace, fermati"
+
+     PC  --hb ~1 s-->  Pi  --HB/comandi-->  ESP32 / scheda
+
+     - PC tace            -> il Pi ferma i motori, resta in ascolto locale
+                             e si riconnette da solo.
+     - Un sottoprogramma
+       del Pi si blocca   -> il programma principale ferma i motori subito.
+     - Il Pi tace         -> watchdog dell'ESP32: STOP.
+     - Il Pi tace (scheda)-> i RUN dei cingoli scadono (circa 500 ms) e si
+                             fermano da soli.
+     - Servo Feetech non
+       risponde 3 cicli   -> evento, coppia disattivata su quel servo.
+
+10.2  Stop
+     - STOP VOCALE: riconosciuto in LOCALE sul Pi con una parola chiave
+       leggera. Non dipende dal PC ne' dal Wi-Fi.
+     - CMD:STOP verso ESP32 e scheda.
+     - Emergenza sulla scheda: pin EN dei driver ALTO = niente corrente ai
+       motori.
+
+10.3  Limiti a DUE livelli (da definire alla fine)
+     1) Il Pi taglia al valore massimo e avvisa (richiesto 95, applicato 90
+        piu' avviso di blocco).
+     2) L'ESP32 e' l'ULTIMA BARRIERA: se riceve un valore fuori limite
+        taglia a sua volta e manda
+            EVT:LIMITE,ID:m_3,RICH:95,APPL:90
+        Il movimento avviene comunque, al massimo consentito.
+     - Una sola TABELLA dei limiti, tenuta dal Pi (un file) e dall'ESP32
+       (nella sua memoria). All'avvio il Pi manda CMD:LIMIT e controlla che
+       i valori coincidano.
+     - L'avviso va anche al PC, cosi' l'LLM sa che ha chiesto 95 e ha
+       ottenuto 90.
+     - Da decidere: limiti uguali sui due livelli, o ESP32 poco piu' largo.
+
+10.4  Rete
+     - Solo locale, con chiave condivisa.
+     - Il PC puo' mandare SOLO comandi della lista fissa controllata dal Pi.
+
+
+==============================================================================
+ 11. IL GIRO COMPLETO DI UN COMANDO  (esempio: motore 3 a 20 gradi)
+==============================================================================
+
+     PC           Pi (Loco)        ESP32            Feetech m_3
+      |               |               |                  |
+      | cmd JSON      |               |                  |
+      |-------------->|               |                  |
+      |  (alto livello|               |                  |
+      |   controllato)|               |                  |
+      |               | CMD:MOVE,Q:42,ID:m_3,POS:20,VEL:50*5A
+      |               |-------------->|                  |
+      |               |               | verifica: checksum, esistenza
+      |               |               | di m_3, temperatura, corrente,
+      |               |               | coppia
+      |               |  ACK:42       |                  |
+      |               |<--------------|                  |
+      |               |               | pacchetto binario Feetech:
+      |               |               | 20 gradi = ~227 passi, velocita'
+      |               |               | e accelerazione dalla percentuale
+      |               |               |----------------->|
+      |               |               |                  | si muove
+      |               |               |  lettura ogni 20 ms: pos, V, I,
+      |               |               |  TEMP, carico
+      |               |               |<-----------------|
+      |               |               | controlla soglie e risposta.
+      |               |               | Se problema: ferma subito + EVT
+      |               | ID:m_3,POS:..,VEL:..,V:..,I:..,TEMP:..,
+      |               | TORQUE:..,STATUS:OK*..  (~10 Hz)
+      |               |<--------------|                  |
+      |  tel (JSON)   |               |                  |
+      |<--------------|               |                  |
+      |               | (arrivato a 20 gradi)
+      |               | EVT:ARRIVATO,Q:42,ID:m_3
+      |               |<--------------|                  |
+      |  evt (JSON)   |               |                  |
+      |<--------------|               |                  |
+
+Passi in parole:
+  1. Il Pi manda CMD:MOVE,Q:42,ID:m_3,POS:20,VEL:50*5A.
+  2. L'ESP32 controlla checksum, esistenza di m_3, temperatura, corrente e
+     coppia. Se va bene risponde ACK:42, altrimenti ERR:42,...
+  3. L'ESP32 parla al Feetech col protocollo binario del servo: 20 gradi
+     diventano circa 227 passi dallo zero; velocita' e accelerazione sono
+     calcolate dalla percentuale.
+  4. Il Feetech risponde (lettura ogni 20 ms): posizione, tensione,
+     corrente, temperatura, carico.
+  5. L'ESP32 controlla soglie e risposta. Se tutto ok manda la telemetria
+     al Pi. Se c'e' un problema ferma il servo subito e manda un EVT.
+  6. All'arrivo a 20 gradi manda EVT:ARRIVATO,Q:42,ID:m_3, cosi' Loco sa
+     che il movimento e' finito.
+
+
+==============================================================================
+ 12. GLOSSARIO
+==============================================================================
+
+  WebSocket    connessione persistente bidirezionale sopra TCP/HTTP.
+  JSON         formato testo strutturato { "chiave": valore }.
+  UART         collegamento seriale a due fili (TX/RX) tra Pi ed ESP32.
+  USB seriale  la scheda stampante appare al Pi come porta seriale (FT232RQ).
+  Half-duplex  un solo filo per entrambe le direzioni, si parla a turno.
+  I2C          bus a due fili usato per parlare al PCA9685.
+  PWM          segnale a impulsi con cui si comanda un servo hobby (MG90S).
+  PCA9685      chip che genera PWM per piu' servo, comandato via I2C.
+  Heartbeat    battito periodico "sono vivo".
+  Watchdog     timer che scatta (stop) se il battito sparisce.
+  ACK / ERR    conferma / rifiuto di un comando.
+  EVT          evento spontaneo (problema, arrivo...).
+  Q            numero progressivo di un comando.
+  Checksum     controllo di integrita' in fondo alla riga (*5A).
+  Rampa        accelerazione/decelerazione graduale.
+  Interpolare  dividere un movimento in tanti piccoli passi.
+  Anello aperto  si comanda senza misurare il risultato (NEMA, MG90S).
+  Telemetria   dati periodici di stato mandati da un componente.
+  src "m"/"e"  dato misurato / dato stimato.
+  SFS          fallback gestito dal sottoprogramma Rx (vedi architettura).
+  EN           pin di abilitazione dei driver: alto = motori senza corrente.
+  Feetech C018 servo STS3215-C018: 12 V, 30 kg*cm, 1/345, con encoder.
+  MG90S        micro servo 5 V, senza feedback.
+  NEMA 17      motore passo-passo (bracci avanti/indietro e cingoli).
+
+
+==============================================================================
+ 13. COSE ANCORA DA DECIDERE (che toccano le comunicazioni)
+==============================================================================
+
+  - Frequenza della telemetria al PC (proposta: 5 volte al secondo + eventi).
+  - Quali dati dei C018 trasmettere al PC (rimandato; per ora al PC va un
+    riassunto).
+  - Formula esatta del checksum e lista definitiva dei comandi JSON.
+  - Meccanismo di comunicazione tra i processi interni del Pi.
+  - Numerazione degli MG90S (proposta in sezione 2.4).
+  - Limiti delle articolazioni, corsa dei bracci, soglie di protezione
+    (temperatura, corrente, carico, tensione bassa), calibrazione degli
+    estremi degli MG90S: alla fine.
+  - Limiti uguali su Pi ed ESP32, o ESP32 poco piu' largo.
+  - Calibrazione gradi/secondo per le curve dei cingoli (sul robot vero) ed
+    eventuale giroscopio.
+  - Seguimento del proprietario: visione sul PC o sul Pi.
+  - Come copiare i nuovi mp3 sul Pi (automatico o a mano).
+  - Wi-Fi a 5 GHz o 2,4 GHz, in base alla posizione del router.
+  - Occhi: frame rate e carico SPI sul Pi (oppure spostarli sull'ESP32).
+
+==============================================================================
+ Fonte: claude/architettura-software.md (Project "Wall-E"), decisioni al
+ 16/11/2026. Lavagna: https://claude.ai/artifact/QBmFSzaSPadPg3siSui9nU
+==============================================================================

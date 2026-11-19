@@ -1,0 +1,142 @@
+GEEETECH GT2560 Rev A/A+ - COLLEGAMENTI E USO NEL PROGETTO WALL-E
+===================================================================
+Scritto il 19/11/2026. Dove un dato e' stato PROVATO lo dico; dove e' solo preso dalla documentazione
+o e' un'ipotesi lo dico. Le cose da non dare per scontate sono in fondo (sezione 9).
+
+
+1. A COSA SERVE QUESTA SCHEDA NEL ROBOT
+---------------------------------------
+E' la scheda di una stampante 3D (ATmega2560) recuperata per pilotare i 4 motori passo-passo NEMA 17 del robot:
+  - 2 cingoli (movimento del robot)
+  - 2 assi dei bracci (avanti/indietro)
+Il Raspberry Pi la collega via USB (adattatore FT232RQ, visto dal Pi come /dev/ttyUSB0, 115200 baud) e le manda
+comandi di testo. La scheda NON ha piu' Marlin: ha un firmware nostro (cartella robot\firmware).
+Il Pi coordina, la scheda muove ("il PC pensa, il Pi coordina, l'ESP32 e la scheda muovono").
+
+
+2. ALIMENTAZIONE E USB
+----------------------
+- I driver dei motori prendono la tensione dei motori (12 V dall'alimentatore del robot) dall'ingresso di
+  potenza della scheda. Questo e' stato visto: con il 12 V presente, i motori giravano.
+- L'USB porta SOLO i dati (e alimenta la logica della scheda). Senza i 12 V i motori non girano,
+  anche se la scheda risponde sulla seriale.
+- Non scollegare/collegare motori o moduli driver con la scheda alimentata (puo' bruciare i driver).
+- Prima di alimentare: controllare polarita' del 12 V e che nessun filo motore sia scoperto.
+
+
+3. I 5 DRIVER DELLA SCHEDA E I PIN (da Marlin pins_GT2560_REV_A.h; la Rev A+ usa gli stessi pin dei driver)
+-----------------------------------------------------------------------------------------------------------
+Ogni driver ha 3 pin: STEP (un impulso = un passo), DIR (verso), EN (abilita; ATTIVO BASSO = a 0 il driver e' acceso).
+
+  Driver        STEP  DIR  EN    Finecorsa MIN
+  X              25    23   27   22
+  Y              31    33   29   26
+  Z              37    39   35   30
+  E0             43    45   41   -
+  E1 (porta A)   49    47   48   -
+
+  "Porta A" = E1 = come l'hai chiamata tu (nello sketch di prova del 27/10: "A = EXT2/E1").
+  Altri pin utili: riscaldatori 2, 3, 4 e ventola 7 (nel nostro firmware sono SEMPRE bassi: niente
+  riscaldamento); LED della scheda pin 13.
+  ATTENZIONE: le schede GT2560 V3 / Rev B hanno pin DIVERSI per X, Z ed E0 (Y ed E1 uguali). Questi pin valgono per la Rev A/A+.
+
+
+4. COLLEGAMENTI USATI PER WALL-E (PROVATI il 19/11/2026 con lo sketch prova_motori)
+-----------------------------------------------------------------------------------
+  Motore                       Driver della scheda     Provato
+  cingolo_sinistro             E1 (porta A)            si', gira
+  cingolo_destro               E0                      si', gira
+  braccio_stepper_sinistro     Y                       si', gira
+  braccio_stepper_destro       Z                       si', gira
+  (nessuno)                    X                       NON gira: non serve, tenuto spento e fermo
+
+  Da verificare sul robot montato (ora e' una scelta provvisoria): quale lato e' sinistro e quale destro,
+  e il verso di rotazione di ogni motore. Se un motore gira al contrario si corregge in firmware\scheda\config.h
+  mettendo invertiDir = true su quella riga, senza toccare i cavi.
+
+  Finecorsa dei bracci (servono al comando HOME, che azzera la posizione): braccio sinistro sul pin 26 (Y_MIN),
+  braccio destro sul pin 30 (Z_MIN). NON ancora collegati/verificati. Il firmware li legge con pull-up interno:
+  contatto verso GND = premuto (FINECORSA_ATTIVO_BASSO in config.h). Senza finecorsa il comando HOME risponde
+  ERR:NO_FINECORSA e i bracci non si muovono.
+
+
+5. COME E' FATTO IL SOFTWARE (cartella robot\firmware)
+------------------------------------------------------
+  scheda\config.h     UNICO file da toccare per adattare il robot: pin, quale motore su quale driver, limiti, calibrazioni
+  scheda\*.cpp/.h     firmware vero (protocollo, generatore di impulsi, movimenti, comandi)
+  prova_motori\       sketch di prova: muove un driver per volta, piano, SENZA il resto del software
+  strumenti\prova_scheda.py   prova il firmware vero parlando il protocollo (come il Pi)
+  build\              .hex gia' compilati (scheda.hex = firmware vero, prova_motori.hex = prova motori)
+  backup_originale_GT2560\    flash e EEPROM del Marlin originale + SHA256 (NON PERDERE)
+  README.md           guida tecnica completa
+
+Protocollo (righe di testo "CHIAVE:VALORE,...*CS", vedi comunicazioni software\readme_comunicazioni.txt sezione 7):
+  CMD:HOME,Q:n,ID:braccio_stepper_sinistro            azzera il braccio sul finecorsa
+  CMD:MOVE,Q:n,ID:braccio_stepper_sinistro,POS:40,VEL:50   porta il braccio a 40 mm
+  CMD:RUN,Q:n,ID:cingolo_sinistro,DIR:AVANTI,VEL:50   cingolo in marcia; vale 500 ms: il Pi lo deve rinnovare
+  CMD:TURN,Q:n,DIR:DX,DEG:20,VEL:50                   curva sul posto, poi EVT:FINITO,Q:n
+  CMD:STOP,Q:n                                        ferma tutto e SPEGNE i driver (EN alto)
+  Risposte: ACK:n oppure ERR:n,MOTIVO. La scheda manda anche HB:n ogni 0,5 s.
+
+
+6. COME USARLA (PROCEDURE)
+--------------------------
+6.1 Provare i motori senza il resto del software
+    - Caricare firmware\build\prova_motori.hex (vedi 7), poi mandare via seriale (115200, "Nuova riga"):
+        E1 | E0 | X | Y | Z     un driver per volta: avanti 800 passi, pausa, indietro 800 passi
+        TUTTI                   E1, E0, X, Y uno dopo l'altro
+        INSIEME [nomi]          i driver nominati insieme, es. "INSIEME E1 E0 Y Z"
+        PASSI n / HZ n          lunghezza e velocita' massima (standard 800 passi, 1200 passi/s)
+        !  oppure STOP          ferma subito e spegne tutto
+    - All'accensione non si muove nulla e i driver sono spenti.
+    - 800 passi = 1/4 di giro se i moduli A4988 sono a 1/16 di microstep, 4 giri a passo intero.
+
+6.2 Usare il firmware vero nel robot
+    - Caricare firmware\build\scheda.hex (o compilare da firmware\scheda). Il Pi apre /dev/ttyUSB0 e parla il protocollo.
+    - Prova senza motori in movimento: python firmware\strumenti\prova_scheda.py serial:///dev/ttyUSB0?baud=115200
+      (sul Pi, con i programmi del robot fermi: python deploy_robot.py --stop). Con --movimento fa girare i cingoli piano.
+
+6.3 Caricare un firmware sulla scheda (la scheda e' collegata al Pi, non al PC)
+    Strada A (la piu' semplice): spostare il cavo USB sul PC; la scheda appare come COM (FT232R) e si carica con
+      arduino-cli upload --fqbn arduino:avr:mega:cpu=atmega2560 -p COMxx <cartella-sketch>
+      Scheda Arduino IDE: "Arduino Mega or Mega 2560", processore ATmega2560. Prima chiudere ogni monitor seriale.
+    Strada B (usata il 19/11): ponte temporaneo sul Pi che espone la seriale in rete e resetta la scheda a ogni
+      connessione; poi avrdude sul PC con "-c wiring -P net:<ip-del-Pi>:5333 -p m2560 -D -U flash:w:<file.hex>:i".
+      Il ponte va chiuso subito dopo (e' una porta di rete SENZA password): vedi la cronologia di lavoro.
+    Ripristino del Marlin originale: avrdude -p m2560 -c wiring -P <porta> -b 115200 -D
+      -U flash:w:GT2560-original-flash.hex:i   (file in firmware\backup_originale_GT2560)
+
+
+7. SICUREZZA
+------------
+- All'accensione e a ogni reset: driver spenti, riscaldatori/ventola bassi, nessun movimento.
+- Se il Pi non scrive per 1,5 s la scheda fa STOP da sola (e manda EVT:WATCHDOG). Un RUN non rinnovato si ferma da solo.
+- STOP spegne i driver: i motori perdono la coppia di tenuta. Dopo uno STOP, se qualcuno muove i bracci a mano, rifare HOME.
+- Aprire la porta seriale RESETTA la scheda (DTR): i primi secondi dopo l'apertura non risponde.
+- Sui reset hardware i pin EN diventano ingressi: non e' stato verificato che i driver restino spenti in quel momento.
+- Moduli A4988: controllare il verso di montaggio (piedino 1 dal lato giusto) e il trimmer della corrente prima di dare 12 V.
+
+
+8. COSA SI E' PROVATO E COSA NO
+-------------------------------
+Provato: pin STEP/DIR/EN di E1 (27/10), poi di E0, Y e Z (19/11) con lo sketch prova_motori; X non gira.
+Provato sul simulatore (non sulla scheda): il protocollo del firmware vero, tramite prova_scheda.py (13/14, manca solo
+l'evento nuovo EVT:AVVIO).
+Provato sulla scheda vera (19/11): il firmware vero, con prova_scheda.py --movimento, 14/14 (protocollo, watchdog, RUN dei
+due cingoli, TURN con FINITO).
+NON provato: HOME e finecorsa, la calibrazione di passi/mm e velocita' dei cingoli, il comportamento sul robot montato,
+il Pi in modalita' --vero con la scheda collegata.
+
+
+9. DA NON DARE PER SCONTATO (valori provvisori in config.h)
+-----------------------------------------------------------
+- PASSI_PER_MM = 80 (bracci), CINGOLO_HZ_MAX = 2000 passi/s, accelerazioni, GRADI_AL_SECONDO_A_VEL_100 = 90:
+  sono numeri di partenza, da misurare sul robot.
+- Quale cingolo/braccio e' sinistro o destro, verso di rotazione, polarita' e pin dei finecorsa.
+- ATTENZIONE (provato il 19/11): aprendo la seriale la scheda si resetta e per circa 1 s il bootloader ascolta; se riceve
+  QUALUNQUE byte in quel momento l'applicazione non parte piu' (resta ferma finche' non si riapre la porta senza scrivere).
+  Il Pi e' stato corretto (pi/loco.py non scrive finche' la scheda non ha parlato). Con altri programmi: aspettare EVT:AVVIO.
+- Firmware vero caricato il 19/11 e provato sulla scheda vera con prova_scheda.py --movimento: 14/14 (cingoli e curva
+  verificati dagli eventi, non visti dal vivo). HOME/finecorsa ancora da provare.
+- I cingoli restano alimentati dopo un RUN (tengono la posizione) e si spengono solo con STOP/watchdog:
+  controllare il calore dei moduli driver.

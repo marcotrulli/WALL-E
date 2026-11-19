@@ -1,0 +1,365 @@
+{
+  "_leggimi": "Configurazione di WALL-E usata dal Raspberry (Loco, Rx, Intera) e dai simulatori. L'LLM sul PC vede SOLO i nomi di stati, comportamenti e occhi (con la descrizione): gradi e motori li conosce solo il Pi. Angoli in gradi, bracci asse X in mm, durate in ms. 'giunto' e' l'abbinamento provvisorio ID -> articolazione: correggilo quando il robot e' montato.",
+  "bus": {"porta": 7100},
+  "pc": {"porta": 8765, "chiave": "walle-locale-cambiami", "hb_timeout_s": 3.0, "tel_hz": 5, "ospite": "rx"},
+  "dispositivi": {
+    "esp32": {"url": "tcp://127.0.0.1:7001", "url_vero": "serial:///dev/serial0?baud=115200", "hb_timeout_s": 3.0},
+    "scheda": {"url": "tcp://127.0.0.1:7002", "url_vero": "serial:///dev/ttyUSB0?baud=115200", "hb_timeout_s": 3.0}
+  },
+  "potenza": {"shunt_ohm": 0.1, "stima": {"idle_w": 1.15, "core_w": 0.5, "camera_w": 0.35, "schermo_w": 0.25, "v_nominale": 5.0}},
+  "_camere_esempio": {"_leggimi": "Per aggiungere la camera del busto: rinomina questa chiave in 'camere' (e togli i '_'), cosi' la prima resta la testa. sorgente: csi (flat Raspberry), usb (webcam), finta (immagini di prova). La seconda parte spenta finche' non la accendi dall'app (selettore camera) o con attiva: true.",
+                      "testa": {"sorgente": "csi", "porta": 8080, "descrizione": "camera nella testa"},
+                      "busto": {"sorgente": "usb", "dispositivo": "auto", "porta": 8081, "larghezza": 640, "altezza": 480, "fps": 10, "attiva": false, "descrizione": "camera nel busto"}},
+  "camera": {"attiva": true, "porta": 8080, "larghezza": 640, "altezza": 480, "fps": 15, "qualita": 70, "rotazione": 0, "sempre_accesa": false, "inattiva_s": 10},
+  "audio": {"volume": 0.85, "cartella_pi": "~/walle/audio", "cartella_pc": "../../Audio MP3", "uscita_pi": "hdmi:CARD=vc4hdmi,DEV=0"},
+  "motori": {
+    "smart_servo_1": {
+      "gruppo": "esp32",
+      "tipo": "feetech",
+      "parte": "collo",
+      "giunto": "base, rotazione",
+      "min": -90,
+      "max": 90,
+      "riposo": 0,
+      "vel_max": 270,
+      "temp_max": 65,
+      "corrente_max": 1.8
+    },
+    "smart_servo_2": {
+      "gruppo": "esp32",
+      "tipo": "feetech",
+      "parte": "collo",
+      "giunto": "inclinazione bassa",
+      "min": -30,
+      "max": 45,
+      "riposo": 0,
+      "vel_max": 270,
+      "temp_max": 65,
+      "corrente_max": 1.8
+    },
+    "smart_servo_3": {
+      "gruppo": "esp32",
+      "tipo": "feetech",
+      "parte": "collo",
+      "giunto": "inclinazione testa",
+      "min": -40,
+      "max": 40,
+      "riposo": 0,
+      "vel_max": 270,
+      "temp_max": 65,
+      "corrente_max": 1.8
+    },
+    "smart_servo_4": {
+      "gruppo": "esp32",
+      "tipo": "feetech",
+      "parte": "braccio_dx",
+      "giunto": "spalla",
+      "min": -30,
+      "max": 120,
+      "riposo": 0,
+      "vel_max": 270,
+      "temp_max": 65,
+      "corrente_max": 1.8
+    },
+    "smart_servo_5": {
+      "gruppo": "esp32",
+      "tipo": "feetech",
+      "parte": "braccio_dx",
+      "giunto": "gomito",
+      "min": 0,
+      "max": 110,
+      "riposo": 20,
+      "vel_max": 270,
+      "temp_max": 65,
+      "corrente_max": 1.8
+    },
+    "smart_servo_6": {
+      "gruppo": "esp32",
+      "tipo": "feetech",
+      "parte": "braccio_sx",
+      "giunto": "spalla",
+      "min": -30,
+      "max": 120,
+      "riposo": 0,
+      "vel_max": 270,
+      "temp_max": 65,
+      "corrente_max": 1.8
+    },
+    "smart_servo_7": {
+      "gruppo": "esp32",
+      "tipo": "feetech",
+      "parte": "braccio_sx",
+      "giunto": "gomito",
+      "min": 0,
+      "max": 110,
+      "riposo": 20,
+      "vel_max": 270,
+      "temp_max": 65,
+      "corrente_max": 1.8
+    },
+    "servo_1": {"gruppo": "esp32", "tipo": "mg90s", "parte": "braccio_dx", "giunto": "polso, rotazione", "min": 0, "max": 180, "riposo": 90, "vel_max": 400},
+    "servo_2": {"gruppo": "esp32", "tipo": "mg90s", "parte": "braccio_dx", "giunto": "polso, flessione", "min": 30, "max": 150, "riposo": 90, "vel_max": 400},
+    "servo_3": {"gruppo": "esp32", "tipo": "mg90s", "parte": "braccio_dx", "giunto": "pinza (20 chiusa, 120 aperta)", "min": 20, "max": 120, "riposo": 60, "vel_max": 400},
+    "servo_4": {"gruppo": "esp32", "tipo": "mg90s", "parte": "braccio_sx", "giunto": "polso, rotazione", "min": 0, "max": 180, "riposo": 90, "vel_max": 400},
+    "servo_5": {"gruppo": "esp32", "tipo": "mg90s", "parte": "braccio_sx", "giunto": "polso, flessione", "min": 30, "max": 150, "riposo": 90, "vel_max": 400},
+    "servo_6": {"gruppo": "esp32", "tipo": "mg90s", "parte": "braccio_sx", "giunto": "pinza (20 chiusa, 120 aperta)", "min": 20, "max": 120, "riposo": 60, "vel_max": 400},
+    "braccio_stepper_destro": {"gruppo": "scheda", "tipo": "stepper_asse", "parte": "braccio_dx", "giunto": "asse X avanti/indietro (mm)", "min": 0, "max": 120, "riposo": 20, "vel_max": 40},
+    "braccio_stepper_sinistro": {"gruppo": "scheda", "tipo": "stepper_asse", "parte": "braccio_sx", "giunto": "asse X avanti/indietro (mm)", "min": 0, "max": 120, "riposo": 20, "vel_max": 40},
+    "cingolo_destro": {"gruppo": "scheda", "tipo": "cingolo", "parte": "cingoli", "giunto": "cingolo destro"},
+    "cingolo_sinistro": {"gruppo": "scheda", "tipo": "cingolo", "parte": "cingoli", "giunto": "cingolo sinistro"}
+  },
+  "cingoli": {"gradi_al_secondo_a_vel_100": 90, "run_scadenza_ms": 500, "run_rinnovo_ms": 200, "vel_max_guida": 60, "guida_scadenza_ms": 500},
+  "stati": {
+    "fermo": "fermo e attento, non sta facendo niente",
+    "standby": "a riposo, in attesa (anche quando il PC non c'e')",
+    "movimento": "si sta spostando con i cingoli",
+    "ascoltando": "ascolta qualcuno che gli parla",
+    "pensando": "sta riflettendo su qualcosa",
+    "curiosando": "osserva con curiosita' qualcosa o qualcuno",
+    "esplorando": "gira per l'ambiente guardandosi intorno",
+    "giocando": "gioca e si diverte",
+    "dormendo": "spento/addormentato, si muove pochissimo"
+  },
+  "occhi": {
+    "aperti": "occhi normali, attenti",
+    "chiusi": "occhi chiusi",
+    "ammicca": "fa l'occhiolino / sbatte le palpebre",
+    "felici": "occhi sorridenti",
+    "tristi": "occhi bassi e tristi",
+    "curiosi": "occhi grandi che scrutano",
+    "sorpresi": "occhi spalancati",
+    "spaventati": "occhi tremolanti, spaventati",
+    "arrabbiati": "occhi stretti, arrabbiati",
+    "innamorati": "occhi a cuore",
+    "pensierosi": "occhi che guardano in alto, pensierosi",
+    "assonnati": "occhi socchiusi, stanchi",
+    "guarda_sinistra": "pupille a sinistra",
+    "guarda_destra": "pupille a destra"
+  },
+  "riflessi": {
+    "_leggimi": "Reazioni IMMEDIATE di Intera agli eventi dei motori, senza aspettare il PC (poi l'evento va comunque al PC).",
+    "FORZA": {"occhi": "sorpresi", "emozione": "Stupito"},
+    "TEMP_ALTA": {"occhi": "assonnati", "emozione": "Triste"},
+    "NON_RISPONDE": {"occhi": "spaventati", "emozione": "Spaventato"}
+  },
+  "comportamenti": {
+    "nessuno": {"descrizione": "nessun movimento (solo occhi e suono)", "fotogrammi": []},
+    "riposo": {"descrizione": "torna in posizione di riposo", "fotogrammi": [{"durata_ms": 1000, "pose": "RIPOSO"}]},
+    "saluto": {
+      "descrizione": "saluta agitando il braccio destro",
+      "fotogrammi": [
+        {"durata_ms": 800, "pose": {"smart_servo_4": 110, "smart_servo_5": 60, "servo_2": 90, "servo_3": 100}},
+        {"durata_ms": 300, "pose": {"servo_1": 50}},
+        {"durata_ms": 300, "pose": {"servo_1": 130}},
+        {"durata_ms": 300, "pose": {"servo_1": 50}},
+        {"durata_ms": 300, "pose": {"servo_1": 130}},
+        {"durata_ms": 900, "pose": {"smart_servo_4": 0, "smart_servo_5": 20, "servo_1": 90, "servo_3": 60}}
+      ]
+    },
+    "annuisci": {
+      "descrizione": "fa si' con la testa",
+      "fotogrammi": [
+        {"durata_ms": 300, "pose": {"smart_servo_3": 20}},
+        {"durata_ms": 300, "pose": {"smart_servo_3": -10}},
+        {"durata_ms": 300, "pose": {"smart_servo_3": 20}},
+        {"durata_ms": 300, "pose": {"smart_servo_3": 0}}
+      ]
+    },
+    "scuoti_testa": {
+      "descrizione": "fa no con la testa",
+      "fotogrammi": [
+        {"durata_ms": 350, "pose": {"smart_servo_1": 25}},
+        {"durata_ms": 350, "pose": {"smart_servo_1": -25}},
+        {"durata_ms": 350, "pose": {"smart_servo_1": 25}},
+        {"durata_ms": 350, "pose": {"smart_servo_1": 0}}
+      ]
+    },
+    "guarda_sinistra": {"descrizione": "gira la testa a sinistra", "fotogrammi": [{"durata_ms": 600, "pose": {"smart_servo_1": 60, "smart_servo_3": 5}}]},
+    "guarda_destra": {"descrizione": "gira la testa a destra", "fotogrammi": [{"durata_ms": 600, "pose": {"smart_servo_1": -60, "smart_servo_3": 5}}]},
+    "guarda_su": {"descrizione": "alza lo sguardo", "fotogrammi": [{"durata_ms": 600, "pose": {"smart_servo_2": 20, "smart_servo_3": -25}}]},
+    "guarda_giu": {"descrizione": "abbassa lo sguardo", "fotogrammi": [{"durata_ms": 600, "pose": {"smart_servo_2": -15, "smart_servo_3": 30}}]},
+    "guarda_avanti": {"descrizione": "testa dritta, guarda davanti", "fotogrammi": [{"durata_ms": 600, "pose": {"smart_servo_1": 0, "smart_servo_2": 0, "smart_servo_3": 0}}]},
+    "curioso": {
+      "descrizione": "inclina la testa e si sporge per guardare meglio",
+      "fotogrammi": [
+        {"durata_ms": 700, "pose": {"smart_servo_3": -20, "smart_servo_1": 20}},
+        {"durata_ms": 500, "pose": {"smart_servo_2": 15}},
+        {"durata_ms": 800, "pose": {"smart_servo_2": 0, "smart_servo_3": -10}}
+      ]
+    },
+    "felice": {
+      "descrizione": "alza le braccia contento e le agita",
+      "fotogrammi": [
+        {"durata_ms": 700, "pose": {"smart_servo_4": 100, "smart_servo_6": 100, "smart_servo_5": 30, "smart_servo_7": 30, "servo_3": 100, "servo_6": 100}},
+        {"durata_ms": 300, "pose": {"smart_servo_4": 80, "smart_servo_6": 80}},
+        {"durata_ms": 300, "pose": {"smart_servo_4": 100, "smart_servo_6": 100}},
+        {"durata_ms": 900, "pose": "RIPOSO"}
+      ]
+    },
+    "triste": {
+      "descrizione": "abbassa testa e braccia lentamente",
+      "fotogrammi": [
+        {
+          "durata_ms": 1500,
+          "pose": {"smart_servo_2": -25, "smart_servo_3": 30, "smart_servo_4": -10, "smart_servo_6": -10, "smart_servo_5": 0, "smart_servo_7": 0, "braccio_stepper_destro": 0, "braccio_stepper_sinistro": 0}
+        }
+      ]
+    },
+    "spaventato": {
+      "descrizione": "ritrae testa e braccia e indietreggia un poco",
+      "fotogrammi": [
+        {"durata_ms": 400, "pose": {"smart_servo_2": 30, "smart_servo_3": -30, "smart_servo_5": 100, "smart_servo_7": 100, "braccio_stepper_destro": 0, "braccio_stepper_sinistro": 0}},
+        {"durata_ms": 600, "cingoli": {"tipo": "run", "dir": "INDIETRO", "vel": 40, "durata_ms": 600}}
+      ]
+    },
+    "arrabbiato": {
+      "descrizione": "stringe i pugni e scuote la testa",
+      "fotogrammi": [
+        {"durata_ms": 500, "pose": {"smart_servo_3": 15, "smart_servo_4": 60, "smart_servo_6": 60, "smart_servo_5": 90, "smart_servo_7": 90, "servo_3": 20, "servo_6": 20}},
+        {"durata_ms": 250, "pose": {"smart_servo_1": 10}},
+        {"durata_ms": 250, "pose": {"smart_servo_1": -10}},
+        {"durata_ms": 250, "pose": {"smart_servo_1": 0}}
+      ]
+    },
+    "innamorato": {
+      "descrizione": "inclina la testa e congiunge le mani",
+      "fotogrammi": [{"durata_ms": 1200, "pose": {"smart_servo_3": -15, "smart_servo_4": 40, "smart_servo_6": 40, "smart_servo_5": 80, "smart_servo_7": 80, "servo_3": 70, "servo_6": 70}}]
+    },
+    "pensieroso": {
+      "descrizione": "porta la mano destra al mento e inclina la testa",
+      "fotogrammi": [{"durata_ms": 1000, "pose": {"smart_servo_4": 70, "smart_servo_5": 100, "servo_2": 60, "smart_servo_3": 10, "smart_servo_1": 15}}]
+    },
+    "alza_braccia": {
+      "descrizione": "alza entrambe le braccia in alto",
+      "fotogrammi": [{"durata_ms": 900, "pose": {"smart_servo_4": 120, "smart_servo_6": 120, "smart_servo_5": 0, "smart_servo_7": 0}}]
+    },
+    "abbraccio": {
+      "descrizione": "allunga le braccia in avanti per un abbraccio",
+      "fotogrammi": [
+        {
+          "durata_ms": 1200,
+          "pose": {"braccio_stepper_destro": 100, "braccio_stepper_sinistro": 100, "smart_servo_4": 70, "smart_servo_6": 70, "smart_servo_5": 40, "smart_servo_7": 40, "servo_3": 110, "servo_6": 110}
+        },
+        {"durata_ms": 1500, "pose": {}},
+        {"durata_ms": 1200, "pose": "RIPOSO"}
+      ]
+    },
+    "prendi_oggetto": {
+      "descrizione": "allunga il braccio destro e chiude la pinza su un oggetto davanti",
+      "fotogrammi": [
+        {"durata_ms": 1000, "pose": {"braccio_stepper_destro": 110, "smart_servo_4": 40, "smart_servo_5": 40, "servo_3": 120}},
+        {"durata_ms": 600, "pose": {"servo_3": 25}},
+        {"durata_ms": 1000, "pose": {"braccio_stepper_destro": 40, "smart_servo_4": 30, "smart_servo_5": 80}}
+      ]
+    },
+    "lascia_oggetto": {
+      "descrizione": "apre la pinza destra e torna a riposo",
+      "fotogrammi": [{"durata_ms": 500, "pose": {"servo_3": 120}}, {"durata_ms": 900, "pose": {"braccio_stepper_destro": 20, "smart_servo_4": 0, "smart_servo_5": 20, "servo_3": 60}}]
+    },
+    "muovi_testa": {
+      "descrizione": "muove la testa: gira a sinistra, a destra, guarda su e giu', poi torna dritta",
+      "fotogrammi": [{"durata_ms": 500, "pose": {"smart_servo_1": 45}}, {"durata_ms": 700, "pose": {"smart_servo_1": -45}}, {"durata_ms": 500, "pose": {"smart_servo_1": 0, "smart_servo_2": 20, "smart_servo_3": -25}}, {"durata_ms": 500, "pose": {"smart_servo_2": -15, "smart_servo_3": 30}}, {"durata_ms": 500, "pose": {"smart_servo_1": 0, "smart_servo_2": 0, "smart_servo_3": 0}}]
+    },
+    "inclina_testa_sinistra": {
+      "descrizione": "inclina la testa su un lato (verso sinistra)",
+      "fotogrammi": [{"durata_ms": 600, "pose": {"smart_servo_3": -25}}]
+    },
+    "inclina_testa_destra": {
+      "descrizione": "inclina la testa sull'altro lato (verso destra)",
+      "fotogrammi": [{"durata_ms": 600, "pose": {"smart_servo_3": 25}}]
+    },
+    "alza_braccio_destro": {
+      "descrizione": "alza il braccio destro in alto",
+      "fotogrammi": [{"durata_ms": 800, "pose": {"smart_servo_4": 100, "smart_servo_5": 10}}]
+    },
+    "abbassa_braccio_destro": {
+      "descrizione": "abbassa il braccio destro lungo il corpo",
+      "fotogrammi": [{"durata_ms": 800, "pose": {"smart_servo_4": 0, "smart_servo_5": 20}}]
+    },
+    "piega_gomito_destro": {
+      "descrizione": "piega il gomito del braccio destro",
+      "fotogrammi": [{"durata_ms": 700, "pose": {"smart_servo_5": 90}}]
+    },
+    "stendi_braccio_destro": {
+      "descrizione": "stende in avanti il braccio destro",
+      "fotogrammi": [{"durata_ms": 900, "pose": {"smart_servo_4": 40, "smart_servo_5": 0, "braccio_stepper_destro": 100}}]
+    },
+    "apri_pinza_destro": {
+      "descrizione": "apre la pinza del braccio destro",
+      "fotogrammi": [{"durata_ms": 500, "pose": {"servo_3": 120}}]
+    },
+    "chiudi_pinza_destro": {
+      "descrizione": "chiude la pinza del braccio destro",
+      "fotogrammi": [{"durata_ms": 500, "pose": {"servo_3": 20}}]
+    },
+    "ruota_polso_destro": {
+      "descrizione": "ruota il polso del braccio destro avanti e indietro",
+      "fotogrammi": [{"durata_ms": 400, "pose": {"servo_1": 30}}, {"durata_ms": 500, "pose": {"servo_1": 150}}, {"durata_ms": 400, "pose": {"servo_1": 90}}]
+    },
+    "alza_braccio_sinistro": {
+      "descrizione": "alza il braccio sinistro in alto",
+      "fotogrammi": [{"durata_ms": 800, "pose": {"smart_servo_6": 100, "smart_servo_7": 10}}]
+    },
+    "abbassa_braccio_sinistro": {
+      "descrizione": "abbassa il braccio sinistro lungo il corpo",
+      "fotogrammi": [{"durata_ms": 800, "pose": {"smart_servo_6": 0, "smart_servo_7": 20}}]
+    },
+    "piega_gomito_sinistro": {
+      "descrizione": "piega il gomito del braccio sinistro",
+      "fotogrammi": [{"durata_ms": 700, "pose": {"smart_servo_7": 90}}]
+    },
+    "stendi_braccio_sinistro": {
+      "descrizione": "stende in avanti il braccio sinistro",
+      "fotogrammi": [{"durata_ms": 900, "pose": {"smart_servo_6": 40, "smart_servo_7": 0, "braccio_stepper_sinistro": 100}}]
+    },
+    "apri_pinza_sinistro": {
+      "descrizione": "apre la pinza del braccio sinistro",
+      "fotogrammi": [{"durata_ms": 500, "pose": {"servo_6": 120}}]
+    },
+    "chiudi_pinza_sinistro": {
+      "descrizione": "chiude la pinza del braccio sinistro",
+      "fotogrammi": [{"durata_ms": 500, "pose": {"servo_6": 20}}]
+    },
+    "ruota_polso_sinistro": {
+      "descrizione": "ruota il polso del braccio sinistro avanti e indietro",
+      "fotogrammi": [{"durata_ms": 400, "pose": {"servo_4": 30}}, {"durata_ms": 500, "pose": {"servo_4": 150}}, {"durata_ms": 400, "pose": {"servo_4": 90}}]
+    },
+    "saluta_sinistra": {
+      "descrizione": "saluta agitando il braccio sinistro",
+      "fotogrammi": [{"durata_ms": 800, "pose": {"smart_servo_6": 110, "smart_servo_7": 60, "servo_5": 90, "servo_6": 100}}, {"durata_ms": 300, "pose": {"servo_4": 50}}, {"durata_ms": 300, "pose": {"servo_4": 130}}, {"durata_ms": 300, "pose": {"servo_4": 50}}, {"durata_ms": 300, "pose": {"servo_4": 130}}, {"durata_ms": 900, "pose": {"smart_servo_6": 0, "smart_servo_7": 20, "servo_4": 90, "servo_6": 60}}]
+    },
+    "avanza": {
+      "descrizione": "va avanti di un tratto con i cingoli",
+      "fotogrammi": [{"durata_ms": 2000, "pose": {"smart_servo_2": 10}, "cingoli": {"tipo": "run", "dir": "AVANTI", "vel": 50, "durata_ms": 2000}}]
+    },
+    "indietreggia": {"descrizione": "va indietro di un tratto", "fotogrammi": [{"durata_ms": 1500, "cingoli": {"tipo": "run", "dir": "INDIETRO", "vel": 40, "durata_ms": 1500}}]},
+    "gira_destra": {
+      "descrizione": "ruota su se stesso verso destra (circa 45 gradi)",
+      "fotogrammi": [{"durata_ms": 1000, "cingoli": {"tipo": "turn", "dir": "DX", "gradi": 45, "vel": 50}}]
+    },
+    "gira_sinistra": {
+      "descrizione": "ruota su se stesso verso sinistra (circa 45 gradi)",
+      "fotogrammi": [{"durata_ms": 1000, "cingoli": {"tipo": "turn", "dir": "SX", "gradi": 45, "vel": 50}}]
+    },
+    "esplora": {
+      "descrizione": "si guarda intorno e poi avanza un poco",
+      "fotogrammi": [
+        {"durata_ms": 700, "pose": {"smart_servo_1": 60}},
+        {"durata_ms": 1000, "pose": {"smart_servo_1": -60}},
+        {"durata_ms": 600, "pose": {"smart_servo_1": 0}},
+        {"durata_ms": 1500, "cingoli": {"tipo": "run", "dir": "AVANTI", "vel": 40, "durata_ms": 1500}}
+      ]
+    },
+    "balla": {
+      "descrizione": "balla muovendo braccia e testa e girando un poco",
+      "fotogrammi": [
+        {"durata_ms": 400, "pose": {"smart_servo_4": 90, "smart_servo_6": 10, "smart_servo_1": 20}},
+        {"durata_ms": 400, "pose": {"smart_servo_4": 10, "smart_servo_6": 90, "smart_servo_1": -20}},
+        {"durata_ms": 800, "cingoli": {"tipo": "turn", "dir": "DX", "gradi": 30, "vel": 60}},
+        {"durata_ms": 400, "pose": {"smart_servo_4": 90, "smart_servo_6": 10, "smart_servo_1": 20}},
+        {"durata_ms": 800, "cingoli": {"tipo": "turn", "dir": "SX", "gradi": 30, "vel": 60}},
+        {"durata_ms": 800, "pose": "RIPOSO"}
+      ]
+    }
+  }
+}

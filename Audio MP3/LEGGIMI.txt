@@ -1,0 +1,4 @@
+Qui vanno i suoni (mp3) di WALL-E, con le sottocartelle 'creati' e 'modificati'.
+Gli mp3 non sono su GitHub (sono versi del film: diritti d'autore). Copia qui i tuoi, oppure scaricali con
+  python software/scarica_versi.py --out "Audio MP3"
+walle_studio.json e' il progetto di Audio Studio (emozioni, animazioni, effetti) e si riferisce ai nomi dei file.

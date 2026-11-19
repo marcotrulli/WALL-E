@@ -1,0 +1,472 @@
+{
+ "gruppi": [
+  {
+   "nome": "saluto curioso",
+   "descrizione": "Guarda in giro, quando vede una persona (o dopo 12 s) la saluta e fa un verso felice.",
+   "frasi": [
+    "saluto curioso",
+    "fai il saluto curioso"
+   ],
+   "ripeti": 1,
+   "riposo_alla_fine": false,
+   "fasi": [
+    {
+     "nome": "Guardo in giro",
+     "azioni": [
+      {
+       "tipo": "muovi_motore",
+       "motore": "smart_servo_1",
+       "posizione": 40,
+       "velocita": 40
+      },
+      {
+       "tipo": "occhi",
+       "sx": "curiosi",
+       "dx": "curiosi"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "persona_vista",
+        "minimo": 1,
+        "lato": "qualsiasi"
+       },
+       {
+        "tipo": "tempo",
+        "secondi": 12
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "Saluto",
+     "azioni": [
+      {
+       "tipo": "muovi_motore",
+       "motore": "smart_servo_1",
+       "posizione": 0,
+       "velocita": 60
+      },
+      {
+       "tipo": "suono",
+       "emozione": "Felice",
+       "file": ""
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "Faccio il saluto",
+     "azioni": [
+      {
+       "tipo": "gesto",
+       "gesto": "saluto"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    }
+   ]
+  },
+  {
+   "nome": "ronda",
+   "descrizione": "Gira a destra e a sinistra finche' non sente 'basta ronda' o non trova una bottiglia.",
+   "frasi": [
+    "fai la ronda",
+    "ronda"
+   ],
+   "ripeti": 0,
+   "riposo_alla_fine": true,
+   "fasi": [
+    {
+     "nome": "Giro a destra",
+     "azioni": [
+      {
+       "tipo": "gira",
+       "direzione": "destra",
+       "gradi": 60,
+       "velocita": 35
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "oggetto_visto",
+        "classe": "bottle",
+        "lato": "qualsiasi",
+        "conf": 0.4
+       },
+       {
+        "tipo": "voce_frase",
+        "parole": "basta ronda"
+       },
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": 15,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "Giro a sinistra",
+     "azioni": [
+      {
+       "tipo": "gira",
+       "direzione": "sinistra",
+       "gradi": 60,
+       "velocita": 35
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "oggetto_visto",
+        "classe": "bottle",
+        "lato": "qualsiasi",
+        "conf": 0.4
+       },
+       {
+        "tipo": "voce_frase",
+        "parole": "basta ronda"
+       },
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": 15,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    }
+   ]
+  },
+  {
+   "nome": "vai alla porta",
+   "descrizione": "Va dritto verso la porta (o la parete davanti): avanza piano finche' non c'e' un ostacolo vicino, poi si ferma contento.",
+   "frasi": [
+    "vai alla porta",
+    "vai verso la porta",
+    "raggiungi la porta"
+   ],
+   "ripeti": 1,
+   "riposo_alla_fine": false,
+   "fasi": [
+    {
+     "nome": "Mi preparo",
+     "azioni": [
+      {
+       "tipo": "gesto",
+       "gesto": "guarda_avanti"
+      },
+      {
+       "tipo": "occhi",
+       "sx": "curiosi",
+       "dx": "curiosi"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "Avanzo",
+     "azioni": [
+      {
+       "tipo": "cingolo",
+       "cingolo": "cingolo_destro",
+       "direzione": "avanti",
+       "velocita": 35,
+       "durata_s": 12
+      },
+      {
+       "tipo": "cingolo",
+       "cingolo": "cingolo_sinistro",
+       "direzione": "avanti",
+       "velocita": 35,
+       "durata_s": 12
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "ostacolo_davanti",
+        "soglia_m": 0.7
+       },
+       {
+        "tipo": "tempo",
+        "secondi": 12
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "Arrivato",
+     "azioni": [
+      {
+       "tipo": "occhi",
+       "sx": "felici",
+       "dx": "felici"
+      },
+      {
+       "tipo": "suono",
+       "emozione": "Felice",
+       "file": ""
+      },
+      {
+       "tipo": "messaggio",
+       "testo": "Sono arrivato alla porta"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    }
+   ]
+  },
+  {
+   "nome": "raggiungi gambe persona",
+   "descrizione": "Il robot scansiona l'area per individuare le gambe di una persona e si avvicina fino a raggiungere il bersaglio.  [creata dall'IA da: 'vai verso le gambe di una persona']",
+   "frasi": [
+    "vai verso le gambe di una persona"
+   ],
+   "ripeti": 1,
+   "riposo_alla_fine": false,
+   "fasi": [
+    {
+     "nome": "scansione_bersaglio",
+     "azioni": [
+      {
+       "tipo": "scansiona",
+       "classe": "person",
+       "parte": "gambe",
+       "modo": "entrambi"
+      },
+      {
+       "tipo": "occhi",
+       "sx": "curiosi",
+       "dx": "curiosi"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "bersaglio_visto",
+        "classe": "person",
+        "parte": "gambe",
+        "lato": "qualsiasi",
+        "conf": 0.4
+       }
+      ],
+      "timeout_s": 30.0,
+      "al_timeout": "fermati"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "avvicinamento",
+     "azioni": [
+      {
+       "tipo": "raggiungi",
+       "classe": "person",
+       "parte": "gambe",
+       "distanza_m": 0.5,
+       "velocita": 40.0
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "bersaglio_raggiunto",
+        "classe": "person",
+        "parte": "gambe",
+        "distanza_m": 0.5
+       }
+      ],
+      "timeout_s": 45.0,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "conferma_arrivo",
+     "azioni": [
+      {
+       "tipo": "occhi",
+       "sx": "felici",
+       "dx": "felici"
+      },
+      {
+       "tipo": "suono",
+       "emozione": "Felice",
+       "file": ""
+      },
+      {
+       "tipo": "messaggio",
+       "testo": "Ho trovato le gambe!"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    }
+   ],
+   "creata_da_ia": true
+  },
+  {
+   "nome": "raggiungi bottiglia",
+   "descrizione": "Il robot scansiona l'area per trovare una bottiglia e si avvicina ad essa.  [creata dall'IA da: 'Vai verso la bottiglia.']",
+   "frasi": [
+    "Vai verso la bottiglia."
+   ],
+   "ripeti": 1,
+   "riposo_alla_fine": false,
+   "fasi": [
+    {
+     "nome": "Scansione bottiglia",
+     "azioni": [
+      {
+       "tipo": "scansiona",
+       "classe": "bottle",
+       "parte": "tutto",
+       "modo": "entrambi"
+      },
+      {
+       "tipo": "occhi",
+       "sx": "curiosi",
+       "dx": "curiosi"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "bersaglio_visto",
+        "classe": "bottle",
+        "parte": "tutto",
+        "lato": "qualsiasi",
+        "conf": 0.4
+       }
+      ],
+      "timeout_s": 60.0,
+      "al_timeout": "fermati"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "Avvicinamento",
+     "azioni": [
+      {
+       "tipo": "raggiungi",
+       "classe": "bottle",
+       "parte": "tutto",
+       "distanza_m": 0.8,
+       "velocita": 35.0
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "bersaglio_raggiunto",
+        "classe": "bottle",
+        "parte": "tutto",
+        "distanza_m": 0.8
+       },
+       {
+        "tipo": "tempo",
+        "secondi": 45.0
+       }
+      ],
+      "timeout_s": 45.0,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    },
+    {
+     "nome": "Conferma",
+     "azioni": [
+      {
+       "tipo": "occhi",
+       "sx": "felici",
+       "dx": "felici"
+      },
+      {
+       "tipo": "messaggio",
+       "testo": "Bottiglia trovata"
+      }
+     ],
+     "condizione": {
+      "modo": "una",
+      "condizioni": [
+       {
+        "tipo": "fine_azioni"
+       }
+      ],
+      "timeout_s": null,
+      "al_timeout": "continua"
+     },
+     "vai_a": 0
+    }
+   ],
+   "creata_da_ia": true
+  }
+ ]
+}

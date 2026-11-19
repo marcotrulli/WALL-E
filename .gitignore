@@ -1,0 +1,34 @@
+# segreti e impostazioni di questa macchina
+software/robot/config/pi_accesso.json
+software/robot/config/locale.json
+.env
+
+# modelli, dati, registri (stanno in D:\WALL-E o ~/WALL-E-dati)
+*.pt
+*.onnx
+*.safetensors
+*.gguf
+*.db
+*.db-wal
+*.db-shm
+software/robot/dati/
+software/robot/foto/
+software/robot/monitor/
+software/robot/rapporti/
+software/robot/log/*
+!software/robot/log/.gitkeep
+software/robot/config/backup/
+
+# suoni (diritti d'autore): solo il progetto walle_studio.json
+Audio MP3/**/*.mp3
+Audio MP3/**/*.wav
+
+# python e ambienti
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# pacchetti generati
+*.zip

@@ -1,0 +1,777 @@
+{
+ "version": 1,
+ "emotions": {
+  "Stupito": {
+   "emoji": "😮",
+   "color": "#f2b632",
+   "clips": [
+    "wall-e (1).mp3",
+    "walle-stun (1).mp3"
+   ]
+  },
+  "Curioso": {
+   "emoji": "🤔",
+   "color": "#5bc0eb",
+   "clips": [
+    "wall-e-106-grrr.mp3",
+    "wall-e-120-ah-woo.mp3",
+    "wall-e-164-oh-wow.mp3",
+    "wall-e-62-aaah.mp3",
+    "wall-e-ta-da.mp3",
+    "walle-chirp-05.mp3",
+    "walle-chirp-07.mp3",
+    "walle-idle-eyefix (1).mp3",
+    "walle-idle-lowhealth.mp3",
+    "walle-idle-sigh-eve.mp3",
+    "walle-stun (2).mp3",
+    "walle-vocal-basic.mp3",
+    "wall-e-groaning-weakly-and-beeping-slowly.mp3",
+    "creati/stupore.mp3"
+   ]
+  },
+  "Felice": {
+   "emoji": "😄",
+   "color": "#6fcf97",
+   "clips": [
+    "wall-e-120-ah-woo.mp3",
+    "wall-e-ta-da.mp3",
+    "wall-e.mp3",
+    "walle-idle-victory.mp3",
+    "walle-vocal-basic.mp3"
+   ]
+  },
+  "Triste": {
+   "emoji": "😢",
+   "color": "#7a8cff",
+   "clips": [
+    "walle-multiplayer-cry.mp3",
+    "walle-sigh.mp3"
+   ]
+  },
+  "Spaventato": {
+   "emoji": "😨",
+   "color": "#b57edc",
+   "clips": [
+    "wall-e-158-eeeh.mp3",
+    "wall-e-56-what.mp3",
+    "walle-eve (1).mp3"
+   ]
+  },
+  "Arrabbiato": {
+   "emoji": "😠",
+   "color": "#e5322d",
+   "clips": [
+    "wall-e-56-what.mp3",
+    "walle-chirp-02.mp3",
+    "walle-eve (1).mp3",
+    "walle-multiplayer-cry.mp3"
+   ]
+  },
+  "Innamorato": {
+   "emoji": "😍",
+   "color": "#ff7eb6",
+   "clips": [
+    "wall-e.mp3",
+    "walle-idle-victory.mp3",
+    "walle-vocal-basic.mp3"
+   ]
+  },
+  "Saluto": {
+   "emoji": "👋",
+   "color": "#f29a32",
+   "clips": [
+    "wall-e-120-ah-woo.mp3",
+    "walle-stun (2).mp3",
+    "walle-stun.mp3",
+    "walle-walle.mp3"
+   ]
+  },
+  "Sì": {
+   "emoji": "✅",
+   "color": "#4caf7a",
+   "clips": []
+  },
+  "No": {
+   "emoji": "❌",
+   "color": "#d9534f",
+   "clips": [
+    "walle-chirp-02.mp3"
+   ]
+  },
+  "Pensieroso": {
+   "emoji": "💭",
+   "color": "#8fa3b0",
+   "clips": [
+    "wall-e-120-ah-woo.mp3",
+    "wall-e-164-oh-wow.mp3",
+    "wall-e-56-what.mp3",
+    "wall-e-62-aaah.mp3",
+    "wall-e-ta-da.mp3",
+    "walle-chirp-07.mp3",
+    "walle-idle-eyefix (1).mp3",
+    "walle-multiplayer-cry-idle (1).mp3",
+    "walle-multiplayer-cry-idle.mp3",
+    "walle-storkjump-start.mp3",
+    "wall-e-groaning-weakly-and-beeping-slowly.mp3",
+    "creati/stupore.mp3"
+   ]
+  },
+  "Generale": {
+   "emoji": "🙂",
+   "color": "#f2b632",
+   "clips": [
+    "wall-e (1).mp3",
+    "wall-e (2).mp3",
+    "wall-e-120-ah-woo.mp3",
+    "wall-e-164-oh-wow.mp3",
+    "wall-e-62-aaah.mp3",
+    "wall-e.mp3",
+    "walle-chirp-05.mp3",
+    "walle-eve.mp3",
+    "walle-idle-default.mp3",
+    "walle-idle-eyefix (1).mp3",
+    "walle-idle-eyefix.mp3",
+    "walle-idle-look-std-wonder.mp3",
+    "walle-idle-lowhealth.mp3",
+    "walle-idle-spin-fast.mp3",
+    "walle-multiplayer-cry-idle (1).mp3",
+    "walle-sun-open.mp3",
+    "walle-walle.mp3",
+    "wall-e-groaning-weakly-and-beeping-slowly.mp3"
+   ]
+  }
+ },
+ "clips": {
+  "wall-e (1).mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.0,
+    "gain_db": 0.03,
+    "normalize": true,
+    "fade_in": 0.275,
+    "fade_out": 0.465,
+    "reverse": false,
+    "pitch_st": -1.26,
+    "lowpass": 6373.6968,
+    "highpass": 20.0,
+    "distortion": 0.035,
+    "robot": 0.3175,
+    "robot_hz": 29.5232,
+    "vibrato": 0.27,
+    "vibrato_hz": 1.4225,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e (2).mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.0,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 20.0,
+    "distortion": 0.0,
+    "robot": 0.3825,
+    "robot_hz": 69.857,
+    "vibrato": 0.0,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e-106-grrr.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 1.0233,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 20.0,
+    "distortion": 0.08,
+    "robot": 0.2875,
+    "robot_hz": 69.857,
+    "vibrato": 0.125,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0025,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e-120-ah-woo.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.9899,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 6492.3466,
+    "highpass": 180.3142,
+    "distortion": 0.0,
+    "robot": 0.35,
+    "robot_hz": 90.1151,
+    "vibrato": 0.15,
+    "vibrato_hz": 7.0125,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e-158-eeeh.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 1.2188,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 6492.3466,
+    "highpass": 180.3142,
+    "distortion": 0.0,
+    "robot": 0.35,
+    "robot_hz": 90.1151,
+    "vibrato": 0.15,
+    "vibrato_hz": 7.0125,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e-164-oh-wow.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.7863,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 20.0,
+    "distortion": 0.0,
+    "robot": 0.0,
+    "robot_hz": 69.857,
+    "vibrato": 0.0,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e-56-what.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 1.637,
+    "gain_db": 2.91,
+    "normalize": false,
+    "fade_in": 0.32,
+    "fade_out": 1.935,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 20.0,
+    "distortion": 0.0675,
+    "robot": 0.0,
+    "robot_hz": 69.857,
+    "vibrato": 0.0,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0375,
+    "echo_ms": 72.25,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e-62-aaah.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.7856,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 20.0,
+    "distortion": 0.0,
+    "robot": 0.0,
+    "robot_hz": 69.857,
+    "vibrato": 0.0,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "wall-e-groaning-weakly-and-beeping-slowly.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.2738,
+    "gain_db": 6.06,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 20.0,
+    "distortion": 0.09,
+    "robot": 0.5475,
+    "robot_hz": 69.857,
+    "vibrato": 0.0475,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.4675,
+    "echo_ms": 57.2,
+    "echo_fb": 0.0698,
+    "reverb_mix": 0.05,
+    "reverb_time": 0.272
+   }
+  },
+  "wall-e-ta-da.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.0,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 27.2917,
+    "distortion": 0.0,
+    "robot": 0.25,
+    "robot_hz": 125.2884,
+    "vibrato": 0.085,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "walle-idle-default.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.685,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.42,
+    "lowpass": 1430.7281,
+    "highpass": 20.0,
+    "distortion": 0.0,
+    "robot": 0.3175,
+    "robot_hz": 397.0155,
+    "vibrato": 0.02,
+    "vibrato_hz": 1.4225,
+    "echo_mix": 0.315,
+    "echo_ms": 40.0,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.2,
+    "reverb_time": 0.2
+   }
+  },
+  "walle-idle-spin-fast.mp3": {
+   "fx": {
+    "start_s": 1.4727,
+    "end_s": 0.0,
+    "gain_db": 4.8,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 1.8,
+    "lowpass": 10295.7787,
+    "highpass": 20.0,
+    "distortion": 0.0,
+    "robot": 0.1525,
+    "robot_hz": 69.857,
+    "vibrato": 0.0,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "walle-multiplayer-cry-idle.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.1534,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": -0.48,
+    "lowpass": 11714.7034,
+    "highpass": 26.9793,
+    "distortion": 0.0,
+    "robot": 0.2825,
+    "robot_hz": 49.1291,
+    "vibrato": 0.0,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.275,
+    "echo_ms": 80.85,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  },
+  "walle-walle.mp3": {
+   "fx": {
+    "start_s": 0.0,
+    "end_s": 0.0,
+    "gain_db": 0.03,
+    "normalize": false,
+    "fade_in": 0.0,
+    "fade_out": 0.0,
+    "reverse": false,
+    "pitch_st": 0.0,
+    "lowpass": 20000.0,
+    "highpass": 20.0,
+    "distortion": 0.0,
+    "robot": 0.0,
+    "robot_hz": 69.857,
+    "vibrato": 0.0,
+    "vibrato_hz": 6.005,
+    "echo_mix": 0.0,
+    "echo_ms": 259.3,
+    "echo_fb": 0.4005,
+    "reverb_mix": 0.0,
+    "reverb_time": 1.196
+   }
+  }
+ },
+ "animations": {
+  "Movimento": {
+   "mode": "sequence",
+   "emotion": "",
+   "items": [
+    {
+     "clip": "wall-e-groaning-weakly-and-beeping-slowly.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-chirp-05.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-chirp-07.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-idle-default.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-idle-eyefix (1).mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-idle-eyefix.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-idle-look-std-wonder.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-idle-lowhealth.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-idle-sigh-eve.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-storkjump-start.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-sun-open.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    }
+   ]
+  },
+  "Giocherelloso": {
+   "mode": "sequence",
+   "emotion": "",
+   "items": [
+    {
+     "clip": "wall-e-106-grrr.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-120-ah-woo.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-56-what.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-multiplayer-cry-idle (1).mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-eve (1).mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    }
+   ]
+  },
+  "Nuova Task": {
+   "mode": "sequence",
+   "emotion": "",
+   "items": [
+    {
+     "clip": "wall-e-120-ah-woo.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-158-eeeh.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-62-aaah.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-chirp-05.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    }
+   ]
+  },
+  "Task Finita": {
+   "mode": "sequence",
+   "emotion": "",
+   "items": [
+    {
+     "clip": "wall-e (1).mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-multiplayer-cry-idle (1).mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    }
+   ]
+  },
+  "Saluti": {
+   "mode": "sequence",
+   "emotion": "",
+   "items": [
+    {
+     "clip": "wall-e-120-ah-woo.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-walle.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-164-oh-wow.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    }
+   ]
+  },
+  "Arrabbiato": {
+   "mode": "sequence",
+   "emotion": "Arrabbiato",
+   "items": [
+    {
+     "clip": "walle-chirp-02.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-56-what.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-eve (1).mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-multiplayer-cry.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    }
+   ]
+  },
+  "Sorpreso": {
+   "mode": "sequence",
+   "emotion": "",
+   "items": [
+    {
+     "clip": "wall-e (1).mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-158-eeeh.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-164-oh-wow.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "wall-e-164-oh-wow.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 100.0
+    },
+    {
+     "clip": "wall-e-56-what.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "walle-chirp-02.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 50
+    },
+    {
+     "clip": "creati/stupore.mp3",
+     "fx": null,
+     "gap_ms": 150,
+     "weight": 100.0
+    }
+   ]
+  }
+ },
+ "mixes": {
+  "stupore": {
+   "pieces": [
+    {
+     "clip": "wall-e-164-oh-wow.mp3",
+     "gap_ms": 0,
+     "mod": true
+    },
+    {
+     "clip": "wall-e-62-aaah.mp3",
+     "gap_ms": 0,
+     "mod": true
+    }
+   ],
+   "opts": {
+    "trim": false,
+    "match": true,
+    "continuous": true,
+    "normalize": true,
+    "xfade_ms": 20.0
+   }
+  }
+ }
+}

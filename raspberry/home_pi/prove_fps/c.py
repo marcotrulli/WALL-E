@@ -1,0 +1,1 @@
+d=open('/tmp/t.mjpg','rb').read();print('frames',d.count(bytes([255,216])),'bytes',len(d))

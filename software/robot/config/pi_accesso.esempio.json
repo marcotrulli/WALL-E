@@ -1,0 +1,6 @@
+{
+ "_nota": "Copia in pi_accesso.json e metti i dati del TUO Raspberry. pi_accesso.json non va su GitHub. Password vuota = chiavi SSH.",
+ "ip": "192.168.1.188",
+ "utente": "pi",
+ "password": ""
+}

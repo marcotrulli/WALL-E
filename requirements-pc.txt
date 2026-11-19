@@ -1,0 +1,16 @@
+# Pacchetti Python per il PC (Windows e Linux). torch/torchvision si installano a parte (installa_windows.bat / installa_linux.sh)
+# scegliendo la versione CUDA se c'e' una scheda NVIDIA. Il Raspberry NON usa questo file: vedi raspberry/installa_raspberry.sh.
+numpy
+pillow
+customtkinter
+paramiko
+sounddevice
+av
+scipy
+psutil
+pyserial
+opencv-contrib-python
+faster-whisper
+ultralytics
+transformers
+pywin32; sys_platform == "win32"

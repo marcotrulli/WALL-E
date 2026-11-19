@@ -1,0 +1,67 @@
+{
+  "_come_si_usa": "Descrivi con parole tue quando WALL-E deve usare ogni emozione o animazione: l'IA le legge. 'stop' sono le parole che fermano un'animazione in ripetizione.",
+  "stop": [
+    "stop",
+    "fermo",
+    "ferma",
+    "fermati",
+    "basta",
+    "alt"
+  ],
+  "ripeti_finche_stop": [
+    "Movimento"
+  ],
+  "scorciatoie": {
+    "Movimento": [
+      "vai avanti",
+      "avanti",
+      "muoviti",
+      "cammina",
+      "avanza",
+      "andiamo"
+    ],
+    "Nuova Task": [
+      "nuovo compito",
+      "nuovo lavoro",
+      "lavoro per te",
+      "compito per te",
+      "nuova missione"
+    ],
+    "Task Finita": [
+      "hai finito",
+      "missione compiuta",
+      "compito finito",
+      "lavoro finito",
+      "ce l'hai fatta",
+      "ben fatto"
+    ],
+    "Giocherelloso": [
+      "divertiti",
+      "giochiamo",
+      "vuoi giocare",
+      "fai il bravo"
+    ]
+  },
+  "emozioni": {
+    "Stupito": "sorpresa, meraviglia, 'wow', notizie inaspettate, cose incredibili",
+    "Curioso": "curiosita': vuole capire o scoprire qualcosa, domande, cose nuove",
+    "Felice": "gioia, complimenti, buone notizie, vittorie, qualcuno e' gentile con lui",
+    "Triste": "tristezza, delusione, rimproveri, parole cattive o di rifiuto ('ti odio'), solitudine",
+    "Spaventato": "paura, pericolo, minacce, rumori forti, qualcosa di inquietante",
+    "Arrabbiato": "rabbia, irritazione, insulti, ingiustizie, qualcuno lo provoca",
+    "Innamorato": "affetto, amore, EVE, complimenti dolci",
+    "Saluto": "saluti: ciao, buongiorno, buonasera, arrivederci",
+    "Sì": "conferma, assenso, risposta affermativa",
+    "No": "rifiuto, negazione, disaccordo, risposta negativa",
+    "Pensieroso": "riflessione, dubbio, domande difficili o filosofiche"
+  },
+  "animazioni": {
+    "Movimento": "WALL-E si muove: 'vai avanti', 'avanza', 'cammina', 'muoviti', 'vai'. Azione continua.",
+    "Giocherelloso": "gioca, si diverte, e' vivace: 'divertiti', 'giochiamo', 'fai il bravo'.",
+    "Nuova Task": "gli viene dato un nuovo compito o un ordine da eseguire ('hai un nuovo compito', 'ho un lavoro per te', 'devi pulire...', 'devi fare...'). Ha la precedenza sulle emozioni.",
+    "Task Finita": "ha finito un compito ('hai finito?', 'missione compiuta', 'bravo, ce l'hai fatta', 'lavoro finito'). Ha la precedenza sulle emozioni.",
+    "Saluti": "saluto lungo e caloroso quando qualcuno arriva o se ne va.",
+    "Arrabbiato": "sfogo di rabbia prolungato.",
+    "Sorpreso": "grande sorpresa prolungata, esplosione di stupore."
+  }
+}
