@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ESP32_38PIN") (type "KiCad") (uri "${KIPRJMOD}/ESP32-38pin.kicad_sym") (options "") (descr "ESP32 NodeMCU WROOM 38-pin symbol"))
+  (lib (name "WALL-E_Power") (type "KiCad") (uri "${KIPRJMOD}/WALL-E_Power.kicad_sym") (options "") (descr "Power converter symbols for WALL-E"))
+)

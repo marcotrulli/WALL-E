@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "WALL-E_Power") (type "KiCad") (uri "${KIPRJMOD}/WALL-E_Power.pretty") (options "") (descr "Power component footprints for WALL-E"))
+)

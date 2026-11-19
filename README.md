@@ -88,7 +88,7 @@ Protocollo completo (PC ↔ Pi ↔ dispositivi): [`docs/protocollo_comunicazioni
 **Hardware**
 - ✅ Raspberry Pi 3A+ con camera, display del busto, audio HDMI: il programma gira sul Pi vero.
 - ✅ Scheda GT2560: firmware caricato, 14/14 prove del protocollo superate sulla scheda vera, mappa dei motori verificata.
-- ✅ Schede elettroniche progettate in KiCad (scheda principale e alimentazione — non in questo repository).
+- ✅ Schede elettroniche progettate in KiCad: scheda principale e scheda di alimentazione, con i file per la produzione PCBWay (cartella [`hardware/`](hardware)).
 - 🔧 Meccanica, bracci, cingoli: in costruzione.
 
 ## Cosa manca
@@ -159,9 +159,22 @@ WALL-E/
 │       ├── config/           robot.json (motori, gesti, stati: l'unico file da modificare), animazioni.json
 │       └── bench/            prove automatiche e benchmark
 ├── raspberry/                installazione diretta sul Pi e file che c'erano solo sul Pi
+├── hardware/                 le due PCB in KiCad: scheda_principale, scheda_alimentazione, librerie comuni
 ├── Audio MP3/                progetto di Audio Studio (gli mp3 si aggiungono a mano)
 └── docs/                     protocollo, rapporto di analisi, primi passi
 ```
+
+## Hardware: le due PCB
+Progetti KiCad (9/10) in [`hardware/`](hardware):
+
+| Scheda | Contenuto | Ultimo salvataggio |
+|---|---|---|
+| [`scheda_principale`](hardware/scheda_principale) | scheda principale del robot, con l'ESP32 (NodeMCU 38 pin) | PCB 18/11/2026 21:42 · schema 17/11/2026 · export PCBWay 18/11/2026 21:33 |
+| [`scheda_alimentazione`](hardware/scheda_alimentazione) | alimentazione del robot | PCB 18/11/2026 21:43 · schema 10/11/2026 · export PCBWay 18/11/2026 21:30 |
+
+Ogni cartella ha: progetto (`.kicad_pro`), schema (`.kicad_sch`), PCB (`.kicad_pcb`), librerie del progetto (`*.pretty`, `*.kicad_sym`), lo schema
+in PDF e in `produzione_pcbway/` l'ultimo export per l'ordine (gerber zip, BOM, posizioni dei componenti, netlist IPC).
+Le impronte del display rotondo GC9A01 e del Raspberry Pi 3A+ sono in `hardware/librerie` (nei PCB sono comunque già incluse).
 
 ## Configurazione e percorsi
 Niente percorsi fissi nel codice: tutto si sceglie così.

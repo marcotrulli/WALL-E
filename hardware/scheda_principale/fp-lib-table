@@ -1,0 +1,6 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Espressif") (type "KiCad") (uri "${KIPRJMOD}/Espressif.pretty") (options "") (descr "ESP32 / Espressif DevKit footprints"))
+  (lib (name "NodeMCU38") (type "KiCad") (uri "${KIPRJMOD}/NodeMCU38.pretty") (options "") (descr "NodeMCU ESP32 WROOM DevBoard 38-pin"))
+  (lib (name "WALL-E_Power") (type "KiCad") (uri "${KIPRJMOD}/WALL-E_Power.pretty") (options "") (descr "Power component footprints for WALL-E"))
+)

@@ -1,0 +1,17 @@
+﻿Designator,Quantity,Value,Footprint,Package,MPN,DNP,Mount_Type,Description,KiLib_Generator,Sim.Pins
+"C1, C11, C13, C17, C18, C19, C2, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C4, C5, C6, C7, C9",22,100nF,C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,,,,smt,Unpolarized capacitor,SMD_2terminal_chip_molded,
+C3,1,10uF,C_1210_3225Metric_Pad1.33x2.70mm_HandSolder,,,,smt,Unpolarized capacitor,,
+DL1,1,LED,LED_D3.0mm,,,,tht,Light emitting diode,LED/THT,1=K 2=A
+J1,1,Raspberry_Pi_3A_Plus,Raspberry_Pi_3A+_Run_PEN_Socketed_THT_FaceDown_MountingHoles,,,,tht,"GPIO 40-pin header Raspberry Pi 3 Model A+ - pin 1 in alto a sinistra, pin dispari a sinistra, pari a destra",,
+"J10, J11, J12, J13, J14, J8, J9",7,Conn_01x03_Pin,Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical,,,,tht,"Generic connector, single row, 01x03, script generated",connector/Molex,
+"J15, J16, J17, J18, J19, J20, J21, J22",8,Conn_01x03_Pin,PinHeader_1x03_P2.54mm_Vertical,,,,tht,"Generic connector, single row, 01x03, script generated",connector/pin_header_socket,
+J2,1,Occhio SX,Molex_SPOX_5267-08A_1x08_P2.50mm_Vertical,,,,tht,"Generic connector, single row, 01x08, script generated",connector/Molex,
+J3,1,Occhio DX,Molex_SPOX_5267-08A_1x08_P2.50mm_Vertical,,,,tht,"Generic connector, single row, 01x08, script generated",connector/Molex,
+"J4, J5, J6, J7",4,Screw_Terminal_01x02,AMASS_XT60-F_1x02_P7.20mm_Vertical,,,,tht,"Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",,
+"R1, R2",2,33,R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,,,,smt,Resistor,,
+"R3, R4, R5, R6",4,10k,R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,,,,smt,Resistor,,
+R7,1,330,R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,,,,smt,Resistor,SMD_2terminal_chip_molded,
+U1,1,ESP32-NodeMCU-38pin,ESP32-38pin,,,,tht,,,
+U2,1,74LVC1G126,SOT-23-5_HandSoldering,,,,smt,"Single Buffer Gate Tri-State, Low-Voltage CMOS",,
+U3,1,74LVC1G125,SOT-23-5_HandSoldering,,,,smt,"Single Buffer Gate Tri-State, Low-Voltage CMOS",,
+U4,1,PCA9685PW,TSSOP-28_4.4x9.7mm_P0.65mm,,,,smt,16-channel 12-bit PWM Fm+ I2C-bus LED controller RGBA TSSOP,package/gullwing,
