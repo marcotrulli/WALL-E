@@ -1,0 +1,13 @@
+﻿Designator,Quantity,Value,Footprint,Package,MPN,DNP,Mount_Type,Description,KiLib_Generator,Sim.Pins
+"C1, C12, C19",3,0.01uF,C_Disc_D5.0mm_W2.5mm_P5.00mm,,,,tht,Unpolarized capacitor,capacitor/THT/other,
+"C10, C15, C16, C17, C4, C5, C6, C8, C9",9,15uF,CP_Radial_D6.3mm_P2.50mm,,,,tht,Polarized capacitor,capacitor/THT/other,
+"C11, C18, C7",3,0.47uF,C_Disc_D5.0mm_W2.5mm_P5.00mm,,,,tht,Unpolarized capacitor,capacitor/THT/other,
+"C13, C14, C2, C20, C21, C3",6,180uF,CP_Radial_D8.0mm_P3.50mm,,,,tht,Polarized capacitor,capacitor/THT/other,
+"D1, D3, D5",3,6TQ045S,D_DO-201AD_P15.24mm_Horizontal,,,,tht,Schottky diode,diode/THT,
+"D2, D4, D6, D7, D8",5,LED,LED_D3.0mm,,,,tht,Light emitting diode,LED/THT,1=K 2=A
+"F1, F2, F3, F4, F5, F6",6,Fuse,Fuseholder_Clip-5x20mm_Keystone_3512_Inline_P23.62x7.27mm_D1.02x1.57mm_Horizontal,,,,tht,Fuse,,
+"J1, J2, J3, J5, J6, J7",6,Screw_Terminal_01x02,AMASS_XT60-F_1x02_P7.20mm_Vertical,,,,tht,"Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",,
+"L1, L2, L3",3,22uH,L_Wuerth_HCI-1040,,,,smt,Inductor,inductor/SMD,
+"R1, R2, R3",3,680,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,,,,tht,Resistor,resistor/THT,
+"R4, R5",2,2.2k,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,,,,tht,Resistor,resistor/THT,
+"U1, U2, U3",3,LM2678T-5.0,TO-263-7_TabPin4,,,,smt,"5 V, 5 A step-down switching regulator, TO-220-7; external diode, inductor and capacitors required",package/TO_SOT/SMD,
